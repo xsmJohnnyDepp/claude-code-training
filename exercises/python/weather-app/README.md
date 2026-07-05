@@ -1,83 +1,84 @@
 # Weather App
-This weather web app built with Flask and OpenWeather API displays the weather forecast for any city. I designed a simplistic UI to make it easier for the user to find the relevant information. All HTML, CSS, and Python code was written from scratch and the CSS is optimised for mobile and desktop through the use of CSS grid, flexbox, and media queries.
 
-## Getting Started
+這是一個用 Flask 和 OpenWeather API 打造的天氣網頁應用程式,可以顯示任何城市的天氣預報。我設計了一個簡潔的介面,讓使用者更容易找到相關資訊。所有 HTML、CSS、Python 程式碼都是從零開始寫的,CSS 也透過 CSS grid、flexbox、media query 針對手機和桌面做了最佳化。
 
-### Prerequisites
-- Python 3.8 or higher
-- An OpenWeather API key (free — sign up at [openweathermap.org](https://openweathermap.org/api))
+## 上手起步
 
-### Installation
-Clone the repository, then create and activate a virtual environment:
+### 先備條件
+- Python 3.8 以上版本
+- 一組 OpenWeather API key(免費——到 [openweathermap.org](https://openweathermap.org/api) 註冊)
+
+### 安裝方式
+Clone 這個 repo,接著建立並啟用虛擬環境:
 
 ```bash
 python -m venv venv
-source venv/bin/activate      # On Windows: venv\Scripts\activate
+source venv/bin/activate      # Windows 上用:venv\Scripts\activate
 ```
 
-Install the dependencies:
+安裝相依套件:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Environment Setup
-The app reads your OpenWeather API key from an environment variable. Create a `.env` file in the project root:
+### 環境設定
+這個 App 會從環境變數讀取你的 OpenWeather API key。在專案根目錄建立一個 `.env` 檔案:
 
 ```
 OWM_API_KEY=your-key-here
 ```
 
-Replace `your-key-here` with the key from your [OpenWeather account](https://home.openweathermap.org/api_keys). The `.env` file is loaded automatically at startup via `python-dotenv`.
+把 `your-key-here` 換成你 [OpenWeather 帳戶](https://home.openweathermap.org/api_keys)裡的金鑰。`.env` 檔案會在啟動時透過 `python-dotenv` 自動載入。
 
-### Running Locally
-Start the app with:
+### 本機執行
+用以下指令啟動 App:
 
 ```bash
 python main.py
 ```
 
-This launches Flask's built-in development server (with debug mode enabled) at `http://127.0.0.1:5000`. Enter a city name in the search form to view its forecast.
+這會在 `http://127.0.0.1:5000` 啟動 Flask 內建的開發伺服器(已啟用 debug 模式)。在搜尋表單裡輸入城市名稱,即可查看該城市的天氣預報。
 
-### Production Deployment
-The included `Procfile` runs the app under [gunicorn](https://gunicorn.org/):
+### 正式環境部署
+內附的 `Procfile` 會用 [gunicorn](https://gunicorn.org/) 執行這個 App:
 
 ```
 web: gunicorn main:app
 ```
 
-Use gunicorn (rather than the Flask development server) when deploying to a production or hosting environment.
+部署到正式環境或主機代管環境時,請用 gunicorn(而不是 Flask 的開發伺服器)。
 
-## Screenshots (Desktop)
+## 截圖(桌面版)
 <img src="/screenshots/weather_app_desktop_home_page_screenshot.png">
 <img src="/screenshots/weather_app_desktop_forecast_page_screenshot.png">
 <img src="/screenshots/weather_app_desktop_error_page_screenshot.png">
 
-## Screenshots (Mobile)
+## 截圖(行動版)
 <img src="/screenshots/weather_app_iphone_forecast_page_screenshot.png" style="width:400px;"> <img src="/screenshots/weather_app_iphone_home_page_screenshot.png" style="width:400px;">
 
-## Reflection
-Building a Python project from scratch without relying on a tutorial taught me a lot but I was also able to implement the app's key functionality (getting and displaying weather data) due to the work I did with APIs in Angela Yu's Python bootcamp. While deploying this web app, I  learned about git and version control as well as storing API keys as environment variables with .env and the purpose of .gitignore. This project turned out to be frustrating and complicated at times but I learned and grew a lot as a developer by tackling each problem. For instance, I struggled to make this website responsive because I discovered that the Chrome browser tools are not entirely accurate for the mobile view. Hence, when the app was deployed, the website didn't look the way I expected ore desired on mobile. So I switched to a free desktop application called Responsively and it provided views for multiple devices which allowed me to improve my CSS. In addition, I had difficulty positioning my footer at the bottom of my page and had to refer to [this resource](https://stackoverflow.com/questions/51683107/making-a-footer-stay-at-the-bottom-of-the-page-both-in-mobile-view-and-desktop-v) to adjust my CSS accordingly. 
+## 心得反思
+不靠教學文件、從零開始打造一個 Python 專案讓我學到很多,而我之所以能實作出這個 App 的核心功能(取得並顯示天氣資料),要歸功於我在 Angela Yu 的 Python 訓練營裡做過的 API 相關練習。在部署這個網頁應用程式的過程中,我學到了 git 與版本控制,也學到如何用 .env 把 API key 存成環境變數,以及 .gitignore 的用途。這個專案有時候讓人很挫折、也很複雜,但我在解決每一個問題的過程中,都以開發者的身分成長了不少。舉例來說,我一開始很難讓這個網站做出響應式設計,因為我發現 Chrome 瀏覽器工具裡的行動裝置檢視模式不完全準確。因此,部署上線後,這個網站在手機上呈現的樣子並不是我預期或想要的效果。所以我改用一個叫 Responsively 的免費桌面應用程式,它提供多種裝置的檢視畫面,讓我能改善我的 CSS。另外,我在把頁尾固定在頁面底部時也遇到困難,參考了[這篇資源](https://stackoverflow.com/questions/51683107/making-a-footer-stay-at-the-bottom-of-the-page-both-in-mobile-view-and-desktop-v)才調整好我的 CSS。
 
-If I were to do this project again, there are a few changes I would make. I would make the website render beautifully on iPads as well by eliminating the space between elements. I also wasn't sure how to add more functionality to this app while maintaining a seamless UI/UX design this time and I would love to do so in the future. E.g. I could add an option for users to specify the country of the city they enter (if multiple countries share the same city name). I could also display the low and high temperatures for each day in the five day forecast instead of only displaying the temperature at noon (which I understand is not an accurate estimate of the overall temperature). It would also be useful to enable location detection to allow the user to get more accurate weather data for their current location by using their precise coordinates instead of relying on the geocoding API provided by OpenWeather.  
+如果重新做一次這個專案,我會做幾個調整。我會消除元素之間的間距,讓網站在 iPad 上也能呈現得很漂亮。這次我也不太確定該怎麼在維持流暢 UI/UX 設計的同時,為這個 App 加入更多功能,未來我很想試試看。例如,我可以加一個選項,讓使用者可以指定他輸入的城市屬於哪個國家(如果有多個國家共用同一個城市名稱的話)。我也可以在五天預報裡顯示每天的最低與最高溫度,而不是只顯示中午的溫度(我知道這不太能準確反映整體氣溫)。另外,啟用定位偵測功能也會很有用,讓使用者可以用自己精確的座標取得更準確的天氣資料,而不用依賴 OpenWeather 提供的地理編碼 API。
 
-## Useful Resources
-- [OpenWeather API Documentation](https://openweathermap.org/api/one-call-3)
-- [Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
-- [Guide to CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/)
-- [StackOverflow Post on Centering in CSS Grid](https://stackoverflow.com/questions/45536537/centering-in-css-grid)
-- [Youtube video on searching blog posts with Flask](https://www.youtube.com/watch?v=kmtZTo-_gJY)
-- [Article on retrieving HTML form data with Flask](https://www.geeksforgeeks.org/retrieving-html-from-data-using-flask/)
-- [StackOverflow post on building Flask app search bar](https://stackoverflow.com/questions/39960942/flask-app-search-bar)
-- [Article on storing API keys as environment variables](https://jonathansoma.com/lede/foundations-2019/classes/apis/keeping-api-keys-secret/)
-– [StackOverflow post on storing API keys in Heroku](https://stackoverflow.com/questions/71593743/storing-api-key-in-heroku)
-- [Making a footer stay at the bottom of the page both in mobile view and desktop view](https://stackoverflow.com/questions/51683107/making-a-footer-stay-at-the-bottom-of-the-page-both-in-mobile-view-and-desktop-v)
+## 實用資源
+- [OpenWeather API 文件](https://openweathermap.org/api/one-call-3)
+- [Flexbox 指南](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+- [CSS Grid 完整指南](https://css-tricks.com/snippets/css/complete-guide-grid/)
+- [StackOverflow:在 CSS Grid 中置中的貼文](https://stackoverflow.com/questions/45536537/centering-in-css-grid)
+- [Youtube 影片:用 Flask 搜尋部落格文章](https://www.youtube.com/watch?v=kmtZTo-_gJY)
+- [文章:用 Flask 取得 HTML 表單資料](https://www.geeksforgeeks.org/retrieving-html-from-data-using-flask/)
+- [StackOverflow:打造 Flask App 搜尋列的貼文](https://stackoverflow.com/questions/39960942/flask-app-search-bar)
+- [文章:把 API key 存成環境變數](https://jonathansoma.com/lede/foundations-2019/classes/apis/keeping-api-keys-secret/)
+– [StackOverflow:在 Heroku 上儲存 API key 的貼文](https://stackoverflow.com/questions/71593743/storing-api-key-in-heroku)
+- [讓頁尾在手機版與桌面版都固定在頁面底部](https://stackoverflow.com/questions/51683107/making-a-footer-stay-at-the-bottom-of-the-page-both-in-mobile-view-and-desktop-v)
 
-## Image Credit
-- [Home page background image](https://unsplash.com/photos/2KXEb_8G5vo)
-- [Error page desktop background image](https://unsplash.com/photos/U-Kty6HxcQc)
+## 圖片來源
+- [首頁背景圖片](https://unsplash.com/photos/2KXEb_8G5vo)
+- [錯誤頁面桌面版背景圖片](https://unsplash.com/photos/U-Kty6HxcQc)
 
-### Icons 
+### 圖示
 - <a target="_blank" href="https://icons8.com/icon/pLiaaoa41R9n/wind">Wind</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
 - <a target="_blank" href="https://icons8.com/icon/37802/thermometer">Thermometer</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
 - <a target="_blank" href="https://icons8.com/icon/99328/clouds">Clouds</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
