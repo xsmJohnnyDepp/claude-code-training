@@ -7,23 +7,23 @@ effort: medium
 user-invocable: true
 ---
 
-# Modernize Java Code
+# 現代化 Java 程式碼
 
-Update the target code to use modern Java features:
+把目標程式碼更新成使用現代化的 Java 特性:
 
-- **Records** instead of mutable POJOs where the type is a value carrier
-- **Switch expressions** with arrow syntax and exhaustiveness checking
-- **Pattern matching** for `instanceof` and `switch`
-- **Local variable type inference** (`var`) where it helps readability
-- **Virtual threads** (Java 21+) for I/O-bound operations — `Executors.newVirtualThreadPerTaskExecutor()`
-- **Sealed classes** when the type hierarchy is closed
-- **Text blocks** for multiline strings
-- **Sequenced collections** (Java 21+) where ordered access matters
-- **Collection factory methods** (`List.of`, `Map.of`, `Map.entry`)
+- 當一個型別只是單純承載資料時,用 **Record** 取代可變的 POJO
+- 用箭頭語法、具備窮盡性檢查(exhaustiveness checking)的 **Switch expression**
+- 針對 `instanceof` 與 `switch` 使用 **Pattern matching**
+- 在有助於可讀性的地方使用**區域變數型別推斷**(`var`)
+- 針對 I/O 密集的操作使用 **Virtual thread**(Java 21+)—— `Executors.newVirtualThreadPerTaskExecutor()`
+- 當型別階層是封閉的時候,使用 **Sealed class**
+- 多行字串使用 **Text block**
+- 需要有序存取時,使用 **Sequenced collection**(Java 21+)
+- 使用 **Collection factory method**(`List.of`、`Map.of`、`Map.entry`)
 
-## Constraints
+## 限制條件
 
-- Don't change behavior — preserve the public API and observable semantics.
-- Don't apply `var` where the inferred type would harm readability (e.g., factory results that could be any of several types).
-- If the project's target Java version is below 21, skip the 21+ features and note it in your summary.
-- Run the test suite after non-trivial changes; if tests don't exist, surface that as a follow-up rather than as a blocker.
+- 不要改變行為——保留公開 API 與可觀察到的語意。
+- 如果推斷出來的型別會傷害可讀性(例如工廠方法可能回傳好幾種型別之一),就不要套用 `var`。
+- 如果專案目標 Java 版本低於 21,就跳過 21+ 的特性,並在摘要中註明。
+- 完成非小幅度的變更後,執行測試套件;如果沒有測試,就把這件事標記為後續待辦,而不是當作阻礙。

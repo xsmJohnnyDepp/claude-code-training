@@ -6,23 +6,23 @@ paths:
 user-invocable: true
 ---
 
-# Spring Service Scaffold
+# Spring Service 產生器
 
-Generate a `$ARGUMENTS`Service with:
+產生一個 `$ARGUMENTS`Service,包含:
 
-- `@Service` annotation
-- Constructor injection of `$ARGUMENTS`Repository (no field `@Autowired`)
-- CRUD methods: `findAll()`, `findById(id)`, `create(request)`, `update(id, request)`, `delete(id)`
-- Domain exceptions (e.g., `EntityNotFoundException`) thrown for missing-by-id; let `@ControllerAdvice` translate to HTTP if present
-- SLF4J logging at meaningful boundaries — entry on writes, warn on validation rejection, debug on reads
-- Unit tests using JUnit 5 + Mockito, with `@MockitoBean` and `@MockitoSpyBean` where appropriate
-- Use modern Java idioms (records for DTOs, pattern matching, `var` where readable)
+- `@Service` 註解
+- 對 `$ARGUMENTS`Repository 使用建構子注入(不要用欄位式的 `@Autowired`)
+- CRUD 方法:`findAll()`、`findById(id)`、`create(request)`、`update(id, request)`、`delete(id)`
+- 找不到指定 id 時拋出領域例外(例如 `EntityNotFoundException`);如果有 `@ControllerAdvice`,就讓它轉換成對應的 HTTP 回應
+- 在關鍵節點加上 SLF4J 日誌——寫入操作記 entry、驗證被拒記 warn、讀取操作記 debug
+- 用 JUnit 5 + Mockito 寫單元測試,適當使用 `@MockitoBean` 和 `@MockitoSpyBean`
+- 使用現代化的 Java 寫法(DTO 用 record、pattern matching、可讀性允許時用 `var`)
 
-## Constraints
+## 限制條件
 
-- Match the existing project package layout
-- Don't introduce `Lombok` if the project doesn't already use it
-- If the project uses MapStruct, generate a mapper interface; otherwise, write the mapping inline
-- Tests should cover happy path, not-found, and at least one validation/edge case per write method
+- 配合既有專案的套件配置方式
+- 如果專案本來沒用 `Lombok`,就不要引入它
+- 如果專案有用 MapStruct,就產生對應的 mapper 介面;否則直接寫在程式碼裡做轉換
+- 測試至少要涵蓋每個寫入方法的正常路徑、找不到資料的情況,以及至少一種驗證/邊界情況
 
-**Usage:** `/spring-service User` → `UserService`, `UserServiceTest`
+**用法:** `/spring-service User` → `UserService`、`UserServiceTest`
