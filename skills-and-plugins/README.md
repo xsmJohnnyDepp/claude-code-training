@@ -1,83 +1,83 @@
-# Skills and Plugins — Teaching Library
+# Skills and Plugins —— 教學用範例庫
 
-This directory contains larger, more pedagogical skill examples and plugin configurations used during Lab 6 of the training course. They are designed to be **read, discussed, and copied** as starting points for your own work.
+這個目錄包含篇幅較大、更偏教學導向的 skill 範例與 plugin 設定,用於課程 Lab 6。它們設計來讓你**閱讀、討論,並複製**作為自己作品的起點。
 
-For the project's *own* working skills (migrated from `.claude/commands/`), see `../skills/` instead.
+如果要找這個專案*自己實際在用*的 skill(從 `.claude/commands/` 遷移過來的那批),請改看 `../skills/`。
 
-## Directory Structure
+## 目錄結構
 
 ```
 skills-and-plugins/
-├── README.md                           # This file
-├── spring-boot-skill/                  # Example: Java Spring Boot generator
+├── README.md                           # 這份檔案
+├── spring-boot-skill/                  # 範例:Java Spring Boot 產生器
 │   └── SKILL.md
-├── api-documentation-skill/            # Example: API documentation generator
+├── api-documentation-skill/            # 範例:API 文件產生器
 │   └── SKILL.md
-├── security-review-skill/              # Example: OWASP-aligned security analysis
+├── security-review-skill/              # 範例:符合 OWASP 的安全性分析
 │   └── SKILL.md
-├── osquery-plugin/                     # Reference plugin for Lab 6 Part B
-│   ├── .claude-plugin/plugin.json     #   (skill → plugin walkthrough)
+├── osquery-plugin/                     # Lab 6 Part B 的參考 plugin
+│   ├── .claude-plugin/plugin.json     #   (skill → plugin 的完整說明)
 │   ├── skills/osquery/SKILL.md
 │   └── README.md
-└── plugin-examples/                    # Larger plugin example (multi-component)
+└── plugin-examples/                    # 較大型的 plugin 範例(多元件組合)
     └── team-standards-plugin.md
 ```
 
-## What Are Skills?
+## 什麼是 Skills?
 
-**Skills** extend Claude with persistent, reusable domain expertise. As of Claude Code 2.1, **custom slash commands have been merged into skills** — the older `.claude/commands/` form still works, but skills are the recommended path because they add:
+**Skills** 用可持久保存、可重複使用的領域知識來擴充 Claude。從 Claude Code 2.1 版起,**自訂 slash command 已經併入 skills 機制**——較舊的 `.claude/commands/` 形式仍然可以運作,但建議使用 skills,因為它多了以下能力:
 
-- A directory structure (templates, scripts, reference files alongside the instructions)
-- Frontmatter for `allowed-tools`, `context: fork`, `paths`, `disable-model-invocation`, `user-invocable`, `model`, `effort`
-- Automatic loading when the `description` matches the conversation
-- Hot-reload — edits take effect immediately
+- 目錄結構(操作說明旁邊可以放樣板、腳本、參考檔案)
+- 用 frontmatter 設定 `allowed-tools`、`context: fork`、`paths`、`disable-model-invocation`、`user-invocable`、`model`、`effort`
+- 當 `description` 跟對話內容相符時自動載入
+- 支援熱重載——編輯後立即生效
 
-If a command and a skill share a name, the skill wins. Precedence is `Enterprise > Personal > Project`; plugin skills are namespaced separately.
+如果 command 和 skill 同名,skill 優先。優先順序是 `Enterprise > Personal > Project`(企業 > 個人 > 專案);plugin 裡的 skill 會另外套用命名空間。
 
-## What Are Plugins?
+## 什麼是 Plugins?
 
-**Plugins** (Claude Code 2.0.12+) are installable packages that bundle:
+**Plugins**(Claude Code 2.0.12 版以上)是可安裝的套件,可以打包:
 
-- Skills (one or more)
-- Slash commands (legacy `.claude/commands/` form)
-- Hook scripts
-- MCP server configurations
+- 一個或多個 Skills
+- Slash commands(舊版 `.claude/commands/` 形式)
+- Hook 腳本
+- MCP server 設定
 - Output styles
 
-Plugins are how teams distribute a coherent set of automations across many repos.
+Plugins 是團隊用來在多個 repo 之間發佈一整套一致自動化工具的做法。
 
-## Using These Examples
+## 使用這些範例
 
-### Installing a skill
+### 安裝一個 skill
 
 ```bash
-# Personal install — available across all your projects
+# 個人安裝——套用到你所有的專案
 cp -r spring-boot-skill ~/.claude/skills/
 
-# Project install — shared with the team via the repo
+# 專案安裝——透過 repo 跟團隊共享
 mkdir -p .claude/skills
 cp -r spring-boot-skill .claude/skills/
 ```
 
-The skill activates automatically when its `description` matches the conversation, or you can invoke it explicitly if `user-invocable: true` is set in its frontmatter.
+當 skill 的 `description` 跟對話內容相符時,它會自動啟用;如果它的 frontmatter 有設定 `user-invocable: true`,你也可以明確地呼叫它。
 
-### Plugin Development
+### Plugin 開發
 
-The `plugin-examples/` directory shows how to structure plugins for team distribution.
+`plugin-examples/` 目錄展示了如何為團隊發佈設計 plugin 結構。
 
-## Lab Exercises
+## Lab 練習
 
-In Lab 6 Part B students will:
+在 Lab 6 Part B,學生會:
 
-1. See the **decision ladder**: prompt → skill → plugin → MCP/hook
-2. Build a skill that wraps a CLI tool (`osqueryi`) — the wrapper pattern
-3. Wrap that skill as a plugin and test it with `claude --plugin-dir`
-4. Discuss when a plugin grows further (MCP, hooks, marketplace)
+1. 認識**決策階梯**:prompt → skill → plugin → MCP/hook
+2. 打造一個包裝 CLI 工具(`osqueryi`)的 skill——這個包裝(wrapper)模式
+3. 把這個 skill 包裝成一個 plugin,並用 `claude --plugin-dir` 測試
+4. 討論一個 plugin 何時該進一步擴充(MCP、hooks、marketplace)
 
-Reference implementations: `osquery-plugin/` (single-skill plugin) and
-`plugin-examples/team-standards-plugin.md` (multi-component plugin).
+參考實作:`osquery-plugin/`(單一 skill 的 plugin)以及
+`plugin-examples/team-standards-plugin.md`(多元件組合的 plugin)。
 
-## Resources
+## 資源
 
-- [Agent Skills Documentation](https://code.claude.com/docs/en/skills.md)
-- [Plugin System Guide](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#plugin-system)
+- [Agent Skills 文件](https://code.claude.com/docs/en/skills.md)
+- [Plugin 系統指南](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#plugin-system)
