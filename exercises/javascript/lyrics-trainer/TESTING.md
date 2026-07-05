@@ -1,77 +1,77 @@
-# Testing Approach for Lyrics Trainer
+# Lyrics Trainer 的測試做法
 
-## Overview
+## 總覽
 
-This project uses [Vitest](https://vitest.dev/) as the primary testing framework. Vitest was chosen for its:
+這個專案用 [Vitest](https://vitest.dev/) 作為主要的測試框架。選擇 Vitest 的原因包括:
 
-- Native ESM support (matches the project's module system)
-- TypeScript integration
-- Fast execution time
-- Simple configuration
-- JSDOM integration for browser-like environment testing
+- 原生支援 ESM(符合這個專案的模組系統)
+- TypeScript 整合
+- 執行速度快
+- 設定簡單
+- 整合 JSDOM,可以模擬瀏覽器環境進行測試
 
-## Test Structure
+## 測試結構
 
-The tests are organized as follows:
+測試檔案的組織方式如下:
 
-- `/tests` - Main test directory
-  - `setup.ts` - Common test setup and mocks
-  - `utils.test.ts` - Tests for utility functions
-  - `state.test.ts` - Tests for state management
-  - `theme.test.ts` - Tests for theme functionality
+- `/tests` - 主要測試目錄
+  - `setup.ts` - 共用的測試設定與 mock
+  - `utils.test.ts` - 工具函式的測試
+  - `state.test.ts` - 狀態管理的測試
+  - `theme.test.ts` - 主題功能的測試
 
-## Running Tests
+## 執行測試
 
-Several npm scripts are available for testing:
+有幾個 npm script 可以用來執行測試:
 
-- `npm test` - Run all tests once
-- `npm run test:watch` - Run tests in watch mode (rerun on changes)
-- `npm run test:ui` - Run tests with UI dashboard
-- `npm run test:coverage` - Generate test coverage report
+- `npm test` - 執行所有測試一次
+- `npm run test:watch` - 以監看模式執行測試(有變更就重新執行)
+- `npm run test:ui` - 搭配 UI 儀表板執行測試
+- `npm run test:coverage` - 產生測試覆蓋率報告
 
-## Test Strategy
+## 測試策略
 
-The testing approach focuses on:
+這個測試做法著重在:
 
-1. **Unit Testing** - Testing individual functions and components in isolation
-2. **Mock-based Testing** - Using mock implementations of browser APIs (localStorage, fetch, etc.)
-3. **DOM Testing** - Using JSDOM to test DOM manipulations
-4. **State Management** - Verifying state transitions and persistence
+1. **單元測試** —— 獨立測試個別的函式與元件
+2. **以 Mock 為基礎的測試** —— 使用瀏覽器 API(localStorage、fetch 等)的 mock 實作
+3. **DOM 測試** —— 用 JSDOM 測試 DOM 操作
+4. **狀態管理** —— 驗證狀態轉換與持久保存
 
-## Writing New Tests
+## 撰寫新測試
 
-When adding new tests:
+新增測試時:
 
-1. Place test files in the `/tests` directory
-2. Name files with `.test.ts` suffix
-3. Import necessary test utilities from Vitest
-4. Use the setup helpers for common mock needs
-5. Follow the existing pattern for creating mock functions based on the real implementations
+1. 把測試檔案放進 `/tests` 目錄
+2. 檔名加上 `.test.ts` 後綴
+3. 從 Vitest 引入需要的測試工具
+4. 用 setup 裡的輔助函式處理常見的 mock 需求
+5. 依照既有的模式,基於實際實作建立 mock 函式
 
-## Current Test Coverage
+## 目前的測試覆蓋範圍
 
-The initial test suite covers:
+目前的測試套件涵蓋:
 
-- Lyrics processing functionality
-- State management (save/load)
-- Theme toggling
-- UI element manipulation
+- 歌詞處理功能
+- 狀態管理(儲存/載入)
+- 主題切換
+- UI 元素操作
 
-## Future Testing Areas
+## 未來的測試領域
 
-Recommended areas for expanded test coverage:
+建議擴充測試覆蓋率的領域:
 
-- File upload handling
-- Navigation (next/previous, seek)
-- Auto-advancement (play/pause)
-- Touch gestures
-- Error handling
-- Integration tests for the full application flow
+- 檔案上傳處理
+- 導覽(上一行/下一行、拖曳進度)
+- 自動前進(播放/暫停)
+- 觸控手勢
+- 錯誤處理
+- 針對完整應用程式流程的整合測試
 
-## Best Practices
+## 最佳實踐
 
-- Keep tests focused on a single piece of functionality
-- Mock external dependencies
-- Write tests before implementing new features (TDD approach)
-- Run tests before committing changes
-- Maintain high test coverage for critical functionality
+- 讓每個測試專注於單一功能
+- Mock 外部相依項目
+- 在實作新功能之前先寫測試(TDD 做法)
+- Commit 之前先執行測試
+- 針對關鍵功能維持高測試覆蓋率

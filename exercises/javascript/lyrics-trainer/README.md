@@ -1,192 +1,192 @@
 # Lyrics Trainer
 
-A feature-rich offline-capable Progressive Web App that steps you through song lyrics one line at a time. Includes "This Is the Moment" by default, with support for uploading custom lyrics from text files. Features manual and automatic navigation, keyboard support, persistent state, and mobile-friendly interface.
+一個功能豐富、支援離線使用的 Progressive Web App,能一次一行帶你讀完整首歌詞。預設內建「This Is the Moment」,也支援從文字檔上傳自訂歌詞。具備手動與自動切換、鍵盤支援、狀態持久保存,以及行動裝置友善的介面。
 
-## Features
+## 功能特色
 
-- **Display lyrics one line at a time** with enhanced visibility
-- **Upload custom lyrics** from text files (.txt format) to the lyrics folder
-- **Manual navigation** (Next, Previous, Seek slider, Keyboard shortcuts)
-- **Mobile-friendly** with swipe gestures and responsive design
-- **Theme support** with manual dark/light toggle and system preference detection
-- **Auto-advance** with configurable delay (0.5-10 seconds)
-- **Persistent state** via `localStorage` (remembers position, settings, and custom lyrics)
-- **Offline support** via service worker (full PWA capabilities)
-- **Error handling** with user-friendly messages
-- **Touch-optimized** interface with proper touch targets
-- **Stable layout** that doesn't jump with varying text lengths
+- **一次顯示一行歌詞**,加強可視性
+- **上傳自訂歌詞**,從文字檔(.txt 格式)放進 lyrics 資料夾
+- **手動導覽**(Next、Previous、拖曳進度條、鍵盤快捷鍵)
+- **行動裝置友善**,支援滑動手勢與響應式設計
+- **主題支援**,可手動切換深色/淺色模式,也會偵測系統偏好設定
+- **自動播放**,延遲時間可調整(0.5-10 秒)
+- **狀態持久保存**,透過 `localStorage`(記住播放位置、設定,以及自訂歌詞)
+- **離線支援**,透過 service worker(完整 PWA 能力)
+- **錯誤處理**,附有對使用者友善的訊息
+- **觸控最佳化**介面,提供適當的觸控範圍
+- **穩定的版面配置**,不會因為文字長度不同而跳動
 
-## Getting Started
+## 上手起步
 
-### Prerequisites
+### 先備條件
 
-- Node.js (>=14)
+- Node.js(>=14)
 - npm
 
-### Installation
+### 安裝
 
 ```bash
 npm install
 ```
 
-### Build
+### 建置
 
-Compile the TypeScript sources to the `public/` directory:
+把 TypeScript 原始碼編譯到 `public/` 目錄:
 
 ```bash
 npm run build
 ```
 
-### Development
+### 開發
 
-Rebuild on changes:
+有變動時自動重新建置:
 
 ```bash
 npm run watch
 ```
 
-### Serve
+### 啟動伺服器
 
-Serve the compiled app locally on http://localhost:5173:
+在本機 http://localhost:5173 啟動編譯好的應用程式:
 
 ```bash
 npm run serve
 ```
 
-### Testing
+### 測試
 
-Run the test suite:
+執行測試套件:
 
 ```bash
 npm test
 ```
 
-Run tests in watch mode (for development):
+以監看模式執行測試(方便開發時使用):
 
 ```bash
 npm run test:watch
 ```
 
-Run tests with UI dashboard:
+搭配 UI 儀表板執行測試:
 
 ```bash
 npm run test:ui
 ```
 
-Generate test coverage report:
+產生測試覆蓋率報告:
 
 ```bash
 npm run test:coverage
 ```
 
-See [TESTING.md](TESTING.md) for more details on the testing approach.
+想了解更多測試做法的細節,請見 [TESTING.md](TESTING.md)。
 
-### Mobile Access
+### 行動裝置存取
 
-To access on mobile devices on the same network:
-1. Find your computer's IP address
-2. Navigate to `http://[YOUR-IP]:5173` on your mobile device
+要在同一個網路上的行動裝置存取:
+1. 找出你電腦的 IP 位址
+2. 在行動裝置上前往 `http://[YOUR-IP]:5173`
 
-## Usage
+## 使用方式
 
-### Desktop
-- **Navigate**: Use Previous/Next buttons, arrow keys, or the seek slider
-- **Play/Pause**: Press spacebar or click the Play button
-- **Theme**: Click the moon/sun icon to toggle dark/light mode
-- **Keyboard shortcuts**:
-  - `←` Previous line
-  - `→` Next line
-  - `Space` Play/Pause
-  - `Home` First line
-  - `End` Last line
+### 桌面版
+- **導覽**:使用 Previous/Next 按鈕、方向鍵,或拖曳進度條
+- **播放/暫停**:按空白鍵,或點擊 Play 按鈕
+- **主題**:點擊月亮/太陽圖示切換深色/淺色模式
+- **鍵盤快捷鍵**:
+  - `←` 上一行
+  - `→` 下一行
+  - `Space` 播放/暫停
+  - `Home` 第一行
+  - `End` 最後一行
 
-### Mobile
-- **Swipe gestures**: Swipe left/right on the lyrics to navigate
-- **Touch-friendly**: All buttons are optimized for touch
-- **Theme**: Tap the moon/sun icon to switch themes
+### 行動版
+- **滑動手勢**:在歌詞區域左右滑動來導覽
+- **觸控友善**:所有按鈕都針對觸控操作最佳化
+- **主題**:點擊月亮/太陽圖示切換主題
 
-### Custom Lyrics
-- **Upload**: Click "Upload Lyrics (.txt)" and select a text file
-- **Format**: One line per row in the text file
-- **Lyrics Folder**: All lyrics files are stored in the `lyrics` folder
-- **Reset**: Click "Reset to Default" to return to the original lyrics
-- **Persistence**: Last used lyrics file is remembered between sessions
+### 自訂歌詞
+- **上傳**:點擊「Upload Lyrics (.txt)」並選擇一個文字檔
+- **格式**:文字檔裡每一行對應歌詞的一行
+- **Lyrics 資料夾**:所有歌詞檔案都存放在 `lyrics` 資料夾裡
+- **重設**:點擊「Reset to Default」回到原本的預設歌詞
+- **持久保存**:不同 session 之間會記得上次使用的歌詞檔
 
-## Project Structure
+## 專案結構
 
 ```
 .
-├── lyrics/                     # Lyrics text files
-│   ├── sonnet_18.txt           # Default lyrics (public domain)
-│   ├── casey_at_the_bat.txt    # Second sample (public domain)
-│   └── ...                     # User-added lyrics files
-├── public/                     # Compiled assets & static files
+├── lyrics/                     # 歌詞文字檔
+│   ├── sonnet_18.txt           # 預設歌詞(公版文本)
+│   ├── casey_at_the_bat.txt    # 第二個範例(公版文本)
+│   └── ...                     # 使用者新增的歌詞檔
+├── public/                     # 編譯後的資產與靜態檔案
 │   ├── index.html
 │   ├── style.css
 │   ├── script.js
-│   ├── lyrics/                 # Served lyrics files
-│   │   ├── sonnet_18.txt       # Default lyrics
+│   ├── lyrics/                 # 對外提供的歌詞檔
+│   │   ├── sonnet_18.txt       # 預設歌詞
 │   │   └── casey_at_the_bat.txt
 │   ├── manifest.json
 │   ├── service-worker.js
-│   ├── icon-192.png            # PWA icon
-│   └── icon-512.png            # PWA icon
-├── src/                        # TypeScript source files
+│   ├── icon-192.png            # PWA 圖示
+│   └── icon-512.png            # PWA 圖示
+├── src/                        # TypeScript 原始碼
 │   └── script.ts
-├── tests/                      # Test files
-│   ├── setup.ts                # Test setup and mocks
-│   ├── utils.test.ts           # Utility function tests
-│   ├── state.test.ts           # State management tests
-│   └── theme.test.ts           # Theme functionality tests
-├── suggested_improvements.md   # Roadmap & future enhancements
-├── TESTING.md                  # Testing documentation
-├── vitest.config.ts            # Vitest configuration
+├── tests/                      # 測試檔案
+│   ├── setup.ts                # 測試設定與 mock
+│   ├── utils.test.ts           # 工具函式測試
+│   ├── state.test.ts           # 狀態管理測試
+│   └── theme.test.ts           # 主題功能測試
+├── suggested_improvements.md   # 未來改進的規劃藍圖
+├── TESTING.md                  # 測試相關文件
+├── vitest.config.ts            # Vitest 設定
 ├── package.json
 ├── tsconfig.json
 └── README.md
 ```
 
-## PWA / Offline Support
+## PWA / 離線支援
 
-The app is a full Progressive Web App with:
-- Service worker for offline functionality
-- App manifest for installation
-- Icons for home screen
-- Network-first caching strategy for lyrics
+這個 App 是一個完整的 Progressive Web App,具備:
+- 用於離線功能的 service worker
+- 用於安裝的 App manifest
+- 主畫面圖示
+- 針對歌詞的 network-first 快取策略
 
-## Recent Improvements
+## 近期改善項目
 
-- ✅ Added loading states and error handling
-- ✅ Implemented manual theme toggle
-- ✅ Enhanced mobile experience with swipe gestures
-- ✅ Improved lyrics visibility
-- ✅ Fixed localStorage handling
-- ✅ Added responsive design
-- ✅ Created PWA icons
-- ✅ Added custom lyrics upload from text files
-- ✅ Created dedicated lyrics folder for better organization
-- ✅ Fixed layout jumping with stable dimensions
+- ✅ 加上載入狀態與錯誤處理
+- ✅ 實作手動主題切換
+- ✅ 用滑動手勢加強行動裝置體驗
+- ✅ 改善歌詞可視性
+- ✅ 修正 localStorage 處理方式
+- ✅ 加上響應式設計
+- ✅ 建立 PWA 圖示
+- ✅ 加上從文字檔上傳自訂歌詞的功能
+- ✅ 建立專屬的 lyrics 資料夾,方便管理
+- ✅ 用穩定的尺寸修正版面跳動問題
 
-## Suggested Improvements
+## 建議改進項目
 
-See [suggested_improvements.md](suggested_improvements.md) for ideas on future enhancements, including:
-- Multiple song support
-- Lyrics search functionality
-- Animation transitions
-- Progress indicators
-- And more...
+想了解未來改進的想法,請見 [suggested_improvements.md](suggested_improvements.md),包括:
+- 支援多首歌曲
+- 歌詞搜尋功能
+- 動畫轉場效果
+- 進度指示器
+- 還有更多……
 
-## Deployment
+## 部署
 
-This app can be deployed to any static hosting service:
+這個 App 可以部署到任何靜態代管服務:
 
-- **GitHub Pages**: Push to a `gh-pages` branch or configure in repository settings
-- **Netlify**: Connect your GitHub repo and deploy the `public` directory
-- **Vercel**: Import your GitHub repository
-- **Any web server**: Upload the contents of the `public` directory
+- **GitHub Pages**:推送到 `gh-pages` 分支,或在 repo 設定裡設定
+- **Netlify**:連接你的 GitHub repo,並部署 `public` 目錄
+- **Vercel**:匯入你的 GitHub repo
+- **任何網頁伺服器**:上傳 `public` 目錄裡的內容
 
-The app is completely static after building and requires no backend services.
+建置完成後,這個 App 完全是靜態的,不需要任何後端服務。
 
-## License
+## 授權
 
-MIT License - see [LICENSE](LICENSE) file for details.
+MIT License —— 詳情請見 [LICENSE](LICENSE) 檔案。

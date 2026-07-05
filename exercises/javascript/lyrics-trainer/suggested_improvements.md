@@ -1,73 +1,73 @@
-# Suggested Improvements for Lyrics Trainer
+# Lyrics Trainer 的建議改進項目
 
-## Completed Improvements ✅
+## 已完成的改進 ✅
 
-### Missing Files
-1. ✅ **Create PWA Icon Files**: Created icon-192.png and icon-512.png for PWA installation.
+### 缺少的檔案
+1. ✅ **建立 PWA 圖示檔**:建立了 icon-192.png 和 icon-512.png,供 PWA 安裝使用。
 
-### User Experience Enhancements
-1. ✅ **Add Loading State**: Loading indicator shows while lyrics are being fetched.
-2. ✅ **Implement Dark/Light Theme Toggle**: Manual theme toggle button added with localStorage persistence.
-3. ✅ **Implement Swipe Gestures**: Mobile users can swipe left/right to navigate lyrics.
+### 使用者體驗提升
+1. ✅ **加上載入狀態**:抓取歌詞時會顯示載入指示器。
+2. ✅ **實作深色/淺色主題切換**:加上手動主題切換按鈕,並透過 localStorage 持久保存。
+3. ✅ **實作滑動手勢**:行動裝置使用者可以左右滑動來切換歌詞。
 
-### Error Handling
-1. ✅ **Add Error Handling**: Comprehensive error states with user-friendly messages and offline detection.
+### 錯誤處理
+1. ✅ **加上錯誤處理**:完整的錯誤狀態,附有對使用者友善的訊息,以及離線偵測。
 
-### Mobile Improvements
-1. ✅ **Larger Touch Targets**: All buttons now meet 48px minimum height requirement.
-2. ✅ **Responsive Design**: Layout adapts to mobile screens.
-3. ✅ **Swipe Navigation**: Touch gestures for previous/next navigation.
+### 行動裝置改善
+1. ✅ **加大觸控範圍**:所有按鈕現在都符合 48px 最小高度的要求。
+2. ✅ **響應式設計**:版面配置能適應行動裝置螢幕。
+3. ✅ **滑動導覽**:用觸控手勢做上一行/下一行導覽。
 
-### Visual Improvements
-1. ✅ **Enhanced Lyrics Display**: Larger font, accent color, and subtle background for better visibility.
-2. ✅ **Stable Layout**: Fixed dimensions prevent jumping when lyrics wrap to multiple lines.
+### 視覺改善
+1. ✅ **加強歌詞顯示**:更大的字體、強調色,以及柔和的背景,提升可視性。
+2. ✅ **穩定的版面配置**:固定尺寸,避免歌詞換行時版面跳動。
 
-### File Support
-1. ✅ **Upload Custom Lyrics**: Support for uploading .txt files with custom lyrics.
-2. ✅ **Persistent Custom Lyrics**: Custom lyrics saved to localStorage and restored on reload.
-3. ✅ **Dedicated Lyrics Folder**: Organized lyrics storage in a dedicated folder.
-4. ✅ **Last Used File Memory**: App remembers and loads the last used lyrics file.
+### 檔案支援
+1. ✅ **上傳自訂歌詞**:支援上傳含自訂歌詞的 .txt 檔案。
+2. ✅ **自訂歌詞持久保存**:自訂歌詞會存進 localStorage,重新載入後會還原。
+3. ✅ **專屬歌詞資料夾**:用專屬資料夾整理歌詞儲存位置。
+4. ✅ **記住最後使用的檔案**:App 會記住並載入上次使用的歌詞檔。
 
-## Remaining Improvements
+## 尚待改進的項目
 
-### User Experience Enhancements
-1. **Add Animation for Transitions**: Smooth transitions between lyrics lines.
-2. **Add Progress Bar**: Visual indicator of progress through the lyrics.
+### 使用者體驗提升
+1. **加上轉場動畫**:歌詞切換時的平滑過場效果。
+2. **加上進度條**:顯示歌詞播放進度的視覺指示器。
 
-### Accessibility Improvements
-1. **Enhance Keyboard Navigation**: Add more keyboard shortcuts (already has arrows, space, home, end).
-2. **Improve Screen Reader Support**: Add more descriptive ARIA labels.
-3. **Increase Color Contrast**: Ensure all text meets WCAG AA standards.
-4. **Add Focus Indicators**: Make focus states more visible.
+### 無障礙功能改善
+1. **加強鍵盤導覽**:加入更多鍵盤快捷鍵(目前已有方向鍵、空白鍵、home、end)。
+2. **改善螢幕報讀器支援**:加上更完整的 ARIA 標籤說明。
+3. **提升色彩對比度**:確保所有文字都符合 WCAG AA 標準。
+4. **加上焦點指示器**:讓焦點狀態更明顯可見。
 
-### Performance Optimizations
-1. **Implement Lazy Loading**: For any future media assets.
-2. **Add Offline Fallback Page**: Custom page when offline (currently shows error message).
-3. **Optimize Service Worker Cache Strategy**: Fine-tune caching policies.
+### 效能最佳化
+1. **實作延遲載入(Lazy Loading)**:供未來的媒體資產使用。
+2. **加上離線後備頁面**:離線時顯示自訂頁面(目前只顯示錯誤訊息)。
+3. **最佳化 Service Worker 快取策略**:微調快取政策。
 
-### Additional Features
-1. **Implement Lyrics Search**: Add ability to search within lyrics.
-2. **Add Bookmark Feature**: Allow users to bookmark specific lines.
-3. **Implement Share Functionality**: Let users share specific lyrics.
-4. **Add Text Size Controls**: Allow users to adjust text size for better readability.
-5. **Add Play Speed Control**: Adjust auto-advance speed during playback.
-6. **Support More File Formats**: Add support for .lrc (timed lyrics), .srt (subtitles), or structured formats.
-7. ~~**Lyrics Library**: Save multiple uploaded songs for quick switching.~~ (✅ Implemented with lyrics folder)
-8. **Export Feature**: Export current lyrics to share with others.
+### 額外功能
+1. **實作歌詞搜尋**:加入在歌詞中搜尋的能力。
+2. **加上書籤功能**:讓使用者可以標記特定行。
+3. **實作分享功能**:讓使用者能分享特定的歌詞。
+4. **加上文字大小控制**:讓使用者能調整文字大小以提升可讀性。
+5. **加上播放速度控制**:播放時可以調整自動前進的速度。
+6. **支援更多檔案格式**:加入對 .lrc(帶時間軸的歌詞)、.srt(字幕),或結構化格式的支援。
+7. ~~**歌詞資料庫**:儲存多首上傳過的歌曲,方便快速切換。~~(✅ 已透過歌詞資料夾實作)
+8. **匯出功能**:匯出目前的歌詞,方便分享給其他人。
 
-### Code Improvements
-1. ✅ **Implement Unit Tests**: Add tests for core functionality.
-2. **Refactor TypeScript**: Improve type safety and organization.
-3. **Add Documentation**: Improve code comments and add JSDoc.
-4. **Add Build Optimization**: Minify CSS/JS for production.
-5. **Add Linting**: Set up ESLint and Prettier for code consistency.
+### 程式碼改善
+1. ✅ **實作單元測試**:為核心功能加上測試。
+2. **重構 TypeScript**:改善型別安全性與程式碼組織。
+3. **加上文件**:改善程式碼註解,並加上 JSDoc。
+4. **加上建置最佳化**:正式環境的 CSS/JS 最小化。
+5. **加上 Linting**:設定 ESLint 和 Prettier,維持程式碼一致性。
 
-### PWA Enhancements
-1. **Add App Shortcuts**: Quick actions from home screen icon.
-2. **Implement Background Sync**: Sync state when coming back online.
-3. **Add Push Notifications**: Notify users of new features or songs.
+### PWA 強化
+1. **加上 App 捷徑**:從主畫面圖示提供快速操作。
+2. **實作背景同步**:恢復連線時同步狀態。
+3. **加上推播通知**:通知使用者新功能或新歌曲。
 
-### Analytics & Monitoring
-1. **Add Usage Analytics**: Track feature usage (with user consent).
-2. **Implement Error Tracking**: Monitor and log errors for debugging.
-3. **Add Performance Monitoring**: Track app performance metrics.
+### 分析與監控
+1. **加上使用分析**:追蹤功能使用情況(需經使用者同意)。
+2. **實作錯誤追蹤**:監控並記錄錯誤,方便除錯。
+3. **加上效能監控**:追蹤 App 的效能指標。
