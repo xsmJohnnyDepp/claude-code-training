@@ -3,15 +3,15 @@ name: Spring Boot Best Practices
 description: Generate Spring Boot components following modern Java best practices and team conventions
 ---
 
-# Spring Boot Code Generation Guidelines
+# Spring Boot 程式碼產生指引
 
-When generating or reviewing Spring Boot code, follow these best practices:
+在產生或審查 Spring Boot 程式碼時,請遵循以下最佳實務:
 
-## Dependency Injection
+## 依賴注入(Dependency Injection)
 
-- **Use constructor injection**, never field injection with @Autowired
-- Mark injected fields as `private final`
-- Let Lombok's `@RequiredArgsConstructor` generate constructors when appropriate
+- **使用建構子注入(constructor injection)**,絕對不要使用 `@Autowired` 的欄位注入(field injection)
+- 將注入的欄位標示為 `private final`
+- 適當情況下,交由 Lombok 的 `@RequiredArgsConstructor` 產生建構子
 
 ```java
 // Good
@@ -30,9 +30,9 @@ public class UserService {
 }
 ```
 
-## Package Structure
+## 套件結構(Package Structure)
 
-Follow standard Spring Boot layering:
+遵循標準的 Spring Boot 分層方式:
 ```
 com.example.project/
 ├── controller/       # REST endpoints, @RestController
@@ -46,10 +46,10 @@ com.example.project/
 
 ## REST Controllers
 
-- Use proper HTTP methods (GET, POST, PUT, DELETE, PATCH)
-- Return `ResponseEntity<T>` for explicit status codes
-- Use `@Valid` for request body validation
-- Include API versioning in paths (e.g., `/api/v1/users`)
+- 使用正確的 HTTP 方法(GET、POST、PUT、DELETE、PATCH)
+- 回傳 `ResponseEntity<T>` 以明確標示狀態碼
+- 使用 `@Valid` 驗證請求主體(request body)
+- 在路徑中加入 API 版本號(例如 `/api/v1/users`)
 
 ```java
 @RestController
@@ -73,12 +73,12 @@ public class UserController {
 }
 ```
 
-## Service Layer
+## Service 層
 
-- Keep services focused on business logic
-- Use `Optional<T>` for potentially absent results
-- Throw custom exceptions for business rule violations
-- Add `@Transactional` where needed
+- 讓 service 專注於商業邏輯
+- 針對可能不存在的結果使用 `Optional<T>`
+- 違反商業規則時,拋出自訂例外(exception)
+- 在需要的地方加上 `@Transactional`
 
 ```java
 @Service
@@ -103,10 +103,10 @@ public class UserService {
 
 ## JPA Entities
 
-- Use `@Entity` and `@Table` annotations
-- Include `@Id` with generation strategy
-- Use Lombok annotations: `@Data`, `@NoArgsConstructor`, `@AllArgsConstructor`
-- Include proper relationships with `@OneToMany`, `@ManyToOne`, etc.
+- 使用 `@Entity` 和 `@Table` annotation
+- 加上 `@Id` 並指定產生策略(generation strategy)
+- 使用 Lombok annotation:`@Data`、`@NoArgsConstructor`、`@AllArgsConstructor`
+- 使用正確的關聯 annotation,如 `@OneToMany`、`@ManyToOne` 等
 
 ```java
 @Entity
@@ -130,14 +130,14 @@ public class User {
 }
 ```
 
-## Testing Requirements
+## 測試需求
 
-For every component generated:
+每產生一個元件,都要包含以下測試:
 
-1. **Controller Tests** - Use `@WebMvcTest` and MockMvc
-2. **Service Tests** - Use `@ExtendWith(MockitoExtension.class)` with mocks
-3. **Repository Tests** - Use `@DataJpaTest` with test database
-4. **Integration Tests** - Use `@SpringBootTest` for end-to-end scenarios
+1. **Controller 測試** - 使用 `@WebMvcTest` 和 MockMvc
+2. **Service 測試** - 使用 `@ExtendWith(MockitoExtension.class)` 搭配 mock
+3. **Repository 測試** - 使用 `@DataJpaTest` 搭配測試資料庫
+4. **整合測試(Integration Tests)** - 使用 `@SpringBootTest` 測試端到端(end-to-end)情境
 
 ```java
 @WebMvcTest(UserController.class)
@@ -162,12 +162,12 @@ class UserControllerTest {
 }
 ```
 
-## Documentation
+## 文件撰寫
 
-- Add comprehensive JavaDoc for public methods
-- Include `@param`, `@return`, and `@throws` tags
-- Document business rules and assumptions
-- Use OpenAPI/Swagger annotations for REST endpoints
+- 為公開方法(public method)撰寫完整的 JavaDoc
+- 加入 `@param`、`@return`、`@throws` 標籤(tags)
+- 記錄商業規則與假設條件
+- 針對 REST 端點使用 OpenAPI/Swagger annotation
 
 ```java
 /**
@@ -183,11 +183,11 @@ public User create(CreateUserRequest request) {
 }
 ```
 
-## Error Handling
+## 錯誤處理
 
-- Create custom exceptions extending RuntimeException
-- Use `@ControllerAdvice` for global exception handling
-- Return proper HTTP status codes with error details
+- 建立繼承自 RuntimeException 的自訂例外類別
+- 使用 `@ControllerAdvice` 做全域例外處理
+- 回傳正確的 HTTP 狀態碼並附上錯誤詳情
 
 ```java
 @ControllerAdvice
@@ -204,11 +204,11 @@ public class GlobalExceptionHandler {
 }
 ```
 
-## Configuration
+## 設定(Configuration)
 
-- Use `application.yml` over `application.properties`
-- Externalize configuration values
-- Use Spring profiles for environment-specific config
+- 優先使用 `application.yml`,而非 `application.properties`
+- 將設定值外部化(externalize)
+- 使用 Spring profile 管理不同環境的設定
 
 ```yaml
 spring:
@@ -222,11 +222,11 @@ spring:
     show-sql: false
 ```
 
-## When This Skill Activates
+## 這個 Skill 何時會啟用
 
-This skill automatically activates when:
-- Generating Spring Boot controllers, services, or repositories
-- Creating JPA entities or DTOs
-- Writing Spring Boot tests
-- Reviewing existing Spring Boot code
-- Questions about Spring Boot best practices
+這個 skill 會在以下情況自動啟用:
+- 產生 Spring Boot controller、service 或 repository
+- 建立 JPA entity 或 DTO
+- 撰寫 Spring Boot 測試
+- 審查現有的 Spring Boot 程式碼
+- 詢問關於 Spring Boot 最佳實務的問題

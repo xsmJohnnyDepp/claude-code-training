@@ -3,27 +3,27 @@ name: API Documentation Generator
 description: Generate comprehensive, professional API documentation following industry best practices
 ---
 
-# API Documentation Guidelines
+# API 文件撰寫指引
 
-When generating API documentation, create clear, comprehensive, and developer-friendly documentation.
+在產生 API 文件時,要建立清楚、完整、對開發者友善的文件。
 
-## Documentation Structure
+## 文件結構
 
-Every API documentation should include:
+每份 API 文件都應該包含:
 
-1. **Overview** - What the API does, who it's for
-2. **Authentication** - How to authenticate (API keys, OAuth, JWT)
-3. **Base URL** - The root endpoint URL
-4. **Endpoints** - Detailed endpoint documentation
-5. **Request/Response Examples** - Real, working examples
-6. **Error Codes** - Complete error reference
-7. **Rate Limiting** - Usage limits and quotas
-8. **Versioning** - API version strategy
-9. **Changelog** - Version history
+1. **Overview(總覽)** - API 的用途、目標使用者
+2. **Authentication(認證)** - 如何進行認證(API keys、OAuth、JWT)
+3. **Base URL(基礎網址)** - 根端點的 URL
+4. **Endpoints(端點)** - 詳細的端點文件
+5. **Request/Response Examples(請求/回應範例)** - 真實可運作的範例
+6. **Error Codes(錯誤碼)** - 完整的錯誤參考表
+7. **Rate Limiting(流量限制)** - 使用限制與配額
+8. **Versioning(版本控管)** - API 版本策略
+9. **Changelog(變更紀錄)** - 版本歷史
 
-## Endpoint Documentation Format
+## 端點文件格式
 
-For each endpoint, document:
+每個端點都要記錄以下內容:
 
 ```markdown
 ### GET /api/v1/users/{id}
@@ -74,27 +74,27 @@ curl -X GET "https://api.example.com/api/v1/users/123?include=orders" \
 ```
 ```
 
-## Best Practices
+## 最佳實務
 
-### 1. Use Clear, Descriptive Language
-- Write for developers who are new to your API
-- Avoid jargon unless it's industry-standard
-- Explain the "why" not just the "what"
+### 1. 使用清楚易懂的語言
+- 站在初次接觸你的 API 的開發者角度撰寫
+- 除非是業界通用術語,否則避免使用行話
+- 說明「為什麼」,而不只是「是什麼」
 
-### 2. Provide Working Examples
-- Use realistic data in examples
-- Include complete request/response cycles
-- Show common use cases and patterns
+### 2. 提供可運作的範例
+- 範例中使用貼近真實情境的資料
+- 包含完整的請求/回應循環
+- 展示常見的使用情境與模式
 
-### 3. Document Edge Cases
-- What happens with missing optional fields?
-- How are null values handled?
-- What are the validation rules?
+### 3. 記錄邊界情況(Edge Cases)
+- 缺少可選欄位時會發生什麼事?
+- null 值如何處理?
+- 驗證規則是什麼?
 
-### 4. Error Documentation
-- List all possible error codes
-- Explain what causes each error
-- Show how to resolve common errors
+### 4. 錯誤文件
+- 列出所有可能的錯誤碼
+- 說明每個錯誤發生的原因
+- 說明如何解決常見錯誤
 
 ```markdown
 ## Error Codes
@@ -110,9 +110,9 @@ curl -X GET "https://api.example.com/api/v1/users/123?include=orders" \
 | 500 | Internal Server Error | Server-side error occurred | Retry request; contact support if persists |
 ```
 
-### 5. Authentication Examples
+### 5. 認證範例
 
-Show multiple authentication methods if supported:
+如果支援多種認證方式,全部都要展示出來:
 
 ```markdown
 ## Authentication
@@ -143,9 +143,9 @@ curl -H "Authorization: Bearer access-token" \
 ```
 ```
 
-## Code Examples in Multiple Languages
+## 多語言程式碼範例
 
-Provide examples in popular languages:
+提供常見程式語言的範例:
 
 ```markdown
 ### Python
@@ -195,9 +195,9 @@ System.out.println(response.body());
 ```
 ```
 
-## OpenAPI/Swagger Integration
+## OpenAPI/Swagger 整合
 
-When appropriate, include OpenAPI specification:
+在合適的情況下,加入 OpenAPI 規格說明:
 
 ```yaml
 openapi: 3.0.0
@@ -227,17 +227,17 @@ paths:
           description: User not found
 ```
 
-## Interactive Documentation
+## 互動式文件
 
-Recommend tools for interactive docs:
-- **Swagger UI** - Interactive API exploration
-- **Redoc** - Clean, responsive API documentation
-- **Postman Collections** - Shareable request collections
-- **API Blueprint** - Markdown-based API documentation
+推薦以下互動式文件工具:
+- **Swagger UI** - 互動式 API 探索工具
+- **Redoc** - 簡潔、響應式的 API 文件
+- **Postman Collections** - 可分享的請求集合
+- **API Blueprint** - 以 Markdown 為基礎的 API 文件
 
-## Versioning Documentation
+## 版本控管文件
 
-Document version history clearly:
+清楚記錄版本歷史:
 
 ```markdown
 ## Changelog
@@ -259,9 +259,9 @@ Document version history clearly:
 - Added bulk user creation endpoint `POST /users/bulk`
 ```
 
-## Rate Limiting Documentation
+## 流量限制文件
 
-Be explicit about rate limits:
+要明確標示流量限制:
 
 ```markdown
 ## Rate Limits
@@ -286,12 +286,12 @@ When rate limited, you'll receive a `429 Too Many Requests` response:
 ```
 ```
 
-## When This Skill Activates
+## 這個 Skill 何時會啟用
 
-This skill automatically activates when:
-- Generating REST API documentation
-- Creating README files for API projects
-- Writing OpenAPI/Swagger specifications
-- Documenting GraphQL APIs
-- Creating developer onboarding guides
-- Questions about API documentation best practices
+這個 skill 會在以下情況自動啟用:
+- 產生 REST API 文件
+- 為 API 專案建立 README 檔案
+- 撰寫 OpenAPI/Swagger 規格
+- 為 GraphQL API 撰寫文件
+- 建立開發者導入指南(onboarding guides)
+- 詢問關於 API 文件最佳實務的問題

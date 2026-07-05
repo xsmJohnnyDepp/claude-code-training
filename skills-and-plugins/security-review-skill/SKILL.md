@@ -3,20 +3,20 @@ name: Security Code Review
 description: Identify security vulnerabilities and suggest secure coding practices
 ---
 
-# Security Code Review Guidelines
+# 安全性程式碼審查指引
 
-When reviewing code for security issues, systematically check for common vulnerabilities and suggest secure alternatives.
+在審查程式碼的安全性問題時,要有系統地檢查常見漏洞,並提出安全的替代方案。
 
-## OWASP Top 10 Focus Areas
+## OWASP Top 10 重點領域
 
-### 1. Injection Attacks (SQL, NoSQL, Command, LDAP)
+### 1. Injection Attacks(注入攻擊)(SQL、NoSQL、Command、LDAP)
 
-**Look for**:
-- String concatenation in SQL queries
-- Unsanitized user input in database queries
-- Direct execution of user input
+**檢查重點**:
+- SQL 查詢中使用字串串接(string concatenation)
+- 資料庫查詢中含有未經過濾(unsanitized)的使用者輸入
+- 直接執行使用者輸入的內容
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```java
 // SQL Injection
 String query = "SELECT * FROM users WHERE username = '" + username + "'";
@@ -27,7 +27,7 @@ ResultSet rs = stmt.executeQuery(query);
 Runtime.getRuntime().exec("ping " + userInput);
 ```
 
-**Secure**:
+**安全的寫法**:
 ```java
 // Use Prepared Statements
 String query = "SELECT * FROM users WHERE username = ?";
@@ -43,16 +43,16 @@ if (allowedHosts.contains(userInput)) {
 }
 ```
 
-### 2. Broken Authentication
+### 2. Broken Authentication(認證機制失效)
 
-**Look for**:
-- Passwords stored in plain text
-- Weak password requirements
-- Missing session timeout
-- Predictable session IDs
-- Missing multi-factor authentication
+**檢查重點**:
+- 密碼以明文儲存
+- 密碼強度要求過弱
+- 缺少 session 逾時機制
+- session ID 可被預測
+- 缺少多因子認證(multi-factor authentication)
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```java
 // Plain text password
 user.setPassword(password);
@@ -61,7 +61,7 @@ user.setPassword(password);
 String sessionId = user.getId() + System.currentTimeMillis();
 ```
 
-**Secure**:
+**安全的寫法**:
 ```java
 // Hash passwords with bcrypt
 BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
@@ -72,15 +72,15 @@ user.setPassword(hashedPassword);
 String sessionId = UUID.randomUUID().toString();
 ```
 
-### 3. Sensitive Data Exposure
+### 3. Sensitive Data Exposure(敏感資料外洩)
 
-**Look for**:
-- Logging sensitive information
-- Transmitting data over HTTP
-- Storing secrets in code
-- Returning detailed error messages
+**檢查重點**:
+- 將敏感資訊記錄到日誌中
+- 透過 HTTP(非加密)傳輸資料
+- 將機密資訊寫死在程式碼中
+- 回傳過於詳細的錯誤訊息
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```java
 // Logging sensitive data
 logger.info("User password: " + password);
@@ -94,7 +94,7 @@ catch (Exception e) {
 }
 ```
 
-**Secure**:
+**安全的寫法**:
 ```java
 // Mask sensitive data in logs
 logger.info("User authenticated: " + username);
@@ -109,20 +109,20 @@ catch (Exception e) {
 }
 ```
 
-### 4. XML External Entities (XXE)
+### 4. XML External Entities(XXE)
 
-**Look for**:
-- XML parsers without XXE protection
-- Processing untrusted XML data
+**檢查重點**:
+- XML 解析器未防範 XXE 攻擊
+- 處理不受信任的 XML 資料
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```java
 DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
 DocumentBuilder builder = factory.newDocumentBuilder();
 Document doc = builder.parse(userProvidedXml);
 ```
 
-**Secure**:
+**安全的寫法**:
 ```java
 DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
 factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
@@ -132,15 +132,15 @@ DocumentBuilder builder = factory.newDocumentBuilder();
 Document doc = builder.parse(userProvidedXml);
 ```
 
-### 5. Broken Access Control
+### 5. Broken Access Control(存取控制失效)
 
-**Look for**:
-- Missing authorization checks
-- Insecure direct object references
-- Path traversal vulnerabilities
-- CORS misconfiguration
+**檢查重點**:
+- 缺少授權檢查
+- 不安全的直接物件參照(insecure direct object references,IDOR)
+- 路徑穿越(path traversal)漏洞
+- CORS 設定錯誤
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```java
 // No authorization check
 @GetMapping("/users/{id}")
@@ -152,7 +152,7 @@ public User getUser(@PathVariable Long id) {
 File file = new File("/uploads/" + filename);
 ```
 
-**Secure**:
+**安全的寫法**:
 ```java
 // Check authorization
 @GetMapping("/users/{id}")
@@ -172,16 +172,16 @@ if (!filePath.startsWith(basePath)) {
 }
 ```
 
-### 6. Security Misconfiguration
+### 6. Security Misconfiguration(安全性設定錯誤)
 
-**Look for**:
-- Debug mode in production
-- Default credentials
-- Unnecessary features enabled
-- Missing security headers
-- Verbose error messages
+**檢查重點**:
+- 正式環境開啟 debug 模式
+- 使用預設帳密
+- 啟用不必要的功能
+- 缺少安全性標頭(security headers)
+- 過於詳細的錯誤訊息
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```yaml
 # application.yml
 spring:
@@ -190,7 +190,7 @@ spring:
 debug: true
 ```
 
-**Secure**:
+**安全的寫法**:
 ```yaml
 # application-prod.yml
 spring:
@@ -207,14 +207,14 @@ server:
         http-only: true
 ```
 
-### 7. Cross-Site Scripting (XSS)
+### 7. Cross-Site Scripting(XSS,跨站腳本攻擊)
 
-**Look for**:
-- Unescaped user input in HTML
-- innerHTML usage with user data
-- Dangerous template rendering
+**檢查重點**:
+- HTML 中含有未經轉義(escape)的使用者輸入
+- 使用 innerHTML 處理使用者資料
+- 危險的樣板(template)渲染方式
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```javascript
 // Reflected XSS
 document.getElementById('greeting').innerHTML =
@@ -224,7 +224,7 @@ document.getElementById('greeting').innerHTML =
 element.innerHTML = location.hash.substring(1);
 ```
 
-**Secure**:
+**安全的寫法**:
 ```javascript
 // Escape user input
 document.getElementById('greeting').textContent =
@@ -236,19 +236,19 @@ div.textContent = userInput;
 element.appendChild(div);
 ```
 
-### 8. Insecure Deserialization
+### 8. Insecure Deserialization(不安全的反序列化)
 
-**Look for**:
-- Deserializing untrusted data
-- Using vulnerable serialization libraries
+**檢查重點**:
+- 反序列化不受信任的資料
+- 使用有漏洞的序列化函式庫
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```java
 ObjectInputStream ois = new ObjectInputStream(userInputStream);
 Object obj = ois.readObject(); // Dangerous!
 ```
 
-**Secure**:
+**安全的寫法**:
 ```java
 // Use safe alternatives like JSON
 ObjectMapper mapper = new ObjectMapper();
@@ -267,14 +267,14 @@ ObjectInputStream ois = new ObjectInputStream(userInputStream) {
 };
 ```
 
-### 9. Using Components with Known Vulnerabilities
+### 9. Using Components with Known Vulnerabilities(使用含已知漏洞的元件)
 
-**Look for**:
-- Outdated dependencies
-- Unpatched libraries
-- Dependencies with security advisories
+**檢查重點**:
+- 過時的相依套件(dependencies)
+- 未修補的函式庫
+- 有安全公告(security advisories)的相依套件
 
-**Check**:
+**檢查方式**:
 ```bash
 # Maven
 mvn versions:display-dependency-updates
@@ -287,20 +287,20 @@ npm audit
 pip-audit
 ```
 
-**Recommendation**:
-- Keep dependencies updated
-- Monitor security advisories
-- Use dependency scanning tools in CI/CD
-- Remove unused dependencies
+**建議**:
+- 隨時更新相依套件
+- 持續關注安全公告
+- 在 CI/CD 中使用相依套件掃描工具
+- 移除未使用的相依套件
 
-### 10. Insufficient Logging and Monitoring
+### 10. Insufficient Logging and Monitoring(日誌記錄與監控不足)
 
-**Look for**:
-- No audit logs for security events
-- Missing failed login tracking
-- No alerting for suspicious activity
+**檢查重點**:
+- 沒有針對安全事件記錄稽核日誌(audit log)
+- 沒有追蹤登入失敗紀錄
+- 對可疑活動沒有告警機制
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```java
 @PostMapping("/login")
 public void login(String username, String password) {
@@ -311,7 +311,7 @@ public void login(String username, String password) {
 }
 ```
 
-**Secure**:
+**安全的寫法**:
 ```java
 @PostMapping("/login")
 public void login(String username, String password, HttpServletRequest request) {
@@ -328,39 +328,39 @@ public void login(String username, String password, HttpServletRequest request) 
 }
 ```
 
-## Additional Security Checks
+## 其他安全性檢查項目
 
-### Cryptography
+### Cryptography(加密機制)
 
-**Look for**:
-- Use of weak algorithms (MD5, SHA1, DES)
-- Hardcoded encryption keys
-- Missing initialization vectors
-- Weak random number generators
+**檢查重點**:
+- 使用弱加密演算法(MD5、SHA1、DES)
+- 加密金鑰寫死在程式碼中
+- 缺少初始化向量(initialization vector)
+- 使用強度不足的亂數產生器
 
-**Vulnerable**:
+**有漏洞的寫法**:
 ```java
 MessageDigest md = MessageDigest.getInstance("MD5");
 Random random = new Random();
 byte[] key = "hardcodedkey1234".getBytes();
 ```
 
-**Secure**:
+**安全的寫法**:
 ```java
 MessageDigest md = MessageDigest.getInstance("SHA-256");
 SecureRandom random = new SecureRandom();
 byte[] key = loadKeyFromSecureStorage();
 ```
 
-### API Security
+### API Security(API 安全性)
 
-**Look for**:
-- Missing rate limiting
-- No API authentication
-- Excessive data exposure
-- Missing input validation
+**檢查重點**:
+- 缺少流量限制(rate limiting)
+- API 沒有認證機制
+- 過度暴露資料
+- 缺少輸入驗證
 
-**Secure Practices**:
+**安全實務做法**:
 ```java
 @RestController
 @RequestMapping("/api/v1")
@@ -386,29 +386,29 @@ public class UserController {
 }
 ```
 
-## Security Review Checklist
+## 安全性審查檢查清單
 
-When reviewing code, check:
+審查程式碼時,請檢查:
 
-- [ ] Input validation on all user inputs
-- [ ] Output encoding for all user-controlled data
-- [ ] Parameterized queries for all database access
-- [ ] Authentication on all protected resources
-- [ ] Authorization checks before accessing resources
-- [ ] Secure password storage (bcrypt, Argon2)
-- [ ] HTTPS for all data transmission
-- [ ] Security headers (CSP, X-Frame-Options, etc.)
-- [ ] Error handling that doesn't leak information
-- [ ] Logging of security-relevant events
-- [ ] Rate limiting on public APIs
-- [ ] CSRF protection for state-changing operations
-- [ ] Updated dependencies without known vulnerabilities
-- [ ] Secrets stored in environment variables or vault
-- [ ] Proper session management and timeout
+- [ ] 所有使用者輸入都有做輸入驗證
+- [ ] 所有使用者可控制的資料都有做輸出編碼(output encoding)
+- [ ] 所有資料庫存取都使用參數化查詢(parameterized queries)
+- [ ] 所有受保護資源都有認證機制
+- [ ] 存取資源前有做授權檢查
+- [ ] 密碼以安全方式儲存(bcrypt、Argon2)
+- [ ] 所有資料傳輸都使用 HTTPS
+- [ ] 設定安全性標頭(CSP、X-Frame-Options 等)
+- [ ] 錯誤處理不會洩漏資訊
+- [ ] 記錄與安全性相關的事件
+- [ ] 公開 API 有流量限制
+- [ ] 會改變狀態的操作有 CSRF 防護
+- [ ] 相依套件已更新,不含已知漏洞
+- [ ] 機密資訊儲存在環境變數或 vault 中
+- [ ] 妥善的 session 管理與逾時機制
 
-## Reporting Security Issues
+## 回報安全性問題
 
-When documenting security findings:
+記錄安全性發現時:
 
 ```markdown
 ### [CRITICAL] SQL Injection in User Search
@@ -438,13 +438,13 @@ stmt.setString(1, "%" + searchTerm + "%");
 **Remediation Priority**: Immediate
 ```
 
-## When This Skill Activates
+## 這個 Skill 何時會啟用
 
-This skill automatically activates when:
-- Reviewing code for security vulnerabilities
-- Performing security audits
-- Analyzing authentication/authorization code
-- Checking for OWASP Top 10 vulnerabilities
-- Questions about secure coding practices
-- Reviewing API security
-- Analyzing cryptographic implementations
+這個 skill 會在以下情況自動啟用:
+- 審查程式碼中的安全漏洞
+- 執行安全性稽核
+- 分析認證/授權相關程式碼
+- 檢查 OWASP Top 10 漏洞
+- 詢問關於安全程式撰寫實務的問題
+- 審查 API 安全性
+- 分析加密實作

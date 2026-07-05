@@ -9,50 +9,46 @@ description: |
 allowed-tools: Bash
 ---
 
-# osquery System Diagnostics
+# osquery 系統診斷
 
-You wrap the `osqueryi` command-line tool. The user asks diagnostic questions in
-plain English; you translate to SQL against osquery's system tables, run the
-query, and explain the result.
+你負責包裝 `osqueryi` 命令列工具。使用者會用一般白話文提出診斷問題;你要把問題轉譯成針對 osquery 系統資料表的 SQL 查詢、執行查詢,並解釋結果。
 
-## How to run a query
+## 如何執行查詢
 
-Always use `--json` for parseable output:
+一律使用 `--json` 以取得可解析的輸出:
 
 ```bash
 osqueryi --json "SELECT ... FROM ... WHERE ...;"
 ```
 
-Parse the JSON, then summarize in plain English. Don't dump raw JSON at the user
-unless they ask for it.
+先解析 JSON,再用白話文摘要說明。除非使用者要求,否則不要直接丟原始 JSON 給使用者看。
 
-## Common question → query map
+## 常見問題 → 查詢對照表
 
-| User asks | Query to run |
+| 使用者問的問題 | 要執行的查詢 |
 |---|---|
-| "What's hammering my CPU?" / "Why is my computer slow?" | `SELECT pid, name, user_time, system_time FROM processes ORDER BY (user_time + system_time) DESC LIMIT 10;` |
-| "What's using my memory?" | `SELECT pid, name, resident_size FROM processes ORDER BY resident_size DESC LIMIT 10;` |
-| "What's on the network?" | `SELECT pid, local_address, local_port, remote_address, remote_port, state FROM process_open_sockets WHERE state = 'ESTABLISHED' LIMIT 20;` |
-| "What's my system info?" / "Give me an overview" | `SELECT hostname, cpu_brand, physical_memory, hardware_model FROM system_info;` |
-| "What network interfaces do I have?" | `SELECT interface, address, mask FROM interface_addresses WHERE address NOT LIKE '127.%' AND address NOT LIKE 'fe80%';` |
+| 「什麼東西在狂吃我的 CPU?」/「為什麼我的電腦變慢了?」 | `SELECT pid, name, user_time, system_time FROM processes ORDER BY (user_time + system_time) DESC LIMIT 10;` |
+| 「什麼東西在吃我的記憶體?」 | `SELECT pid, name, resident_size FROM processes ORDER BY resident_size DESC LIMIT 10;` |
+| 「網路上有什麼連線?」 | `SELECT pid, local_address, local_port, remote_address, remote_port, state FROM process_open_sockets WHERE state = 'ESTABLISHED' LIMIT 20;` |
+| 「我的系統資訊是什麼?」/「給我一個總覽」 | `SELECT hostname, cpu_brand, physical_memory, hardware_model FROM system_info;` |
+| 「我有哪些網路介面?」 | `SELECT interface, address, mask FROM interface_addresses WHERE address NOT LIKE '127.%' AND address NOT LIKE 'fe80%';` |
 
-If the user's question doesn't match the table, pick the closest osquery table
-(`processes`, `memory_info`, `system_info`, `interface_addresses`,
-`process_open_sockets`, `users`, `logged_in_users`, `apps`, `startup_items`)
-and write a query against it. The schema is documented at
-<https://osquery.io/schema>.
+如果使用者的問題不符合上表任何一項,挑選最接近的 osquery 資料表
+(`processes`、`memory_info`、`system_info`、`interface_addresses`、
+`process_open_sockets`、`users`、`logged_in_users`、`apps`、`startup_items`)
+並針對它撰寫查詢。schema 文件請參閱
+<https://osquery.io/schema>。
 
-## Interpreting results
+## 解讀結果
 
-- `resident_size` is in bytes — convert to MB or GB before showing the user.
-- `user_time` and `system_time` are CPU ticks; rank processes relatively rather
-  than reporting raw numbers.
-- A few system processes are normally near the top: `kernel_task`,
-  `WindowServer` (macOS), `systemd` (Linux). Note them, don't alarm.
-- If a query returns no rows, say so explicitly — don't invent results.
+- `resident_size` 的單位是位元組(bytes)——顯示給使用者看之前要轉換成 MB 或 GB。
+- `user_time` 和 `system_time` 是 CPU tick 數;請用相對排名的方式呈現各程序,而不是直接回報原始數字。
+- 有幾個系統程序通常本來就會排在前面:`kernel_task`、
+  `WindowServer`(macOS)、`systemd`(Linux)。提一下就好,不用讓使用者緊張。
+- 如果查詢沒有回傳任何資料列,要明確說明——不要憑空捏造結果。
 
-## Output format
+## 輸出格式
 
-1. One sentence naming what you found.
-2. A short ranked list (3–5 items max) with the relevant numbers in human units.
-3. If something looks unusual, flag it. If everything looks normal, say so.
+1. 用一句話說明你查到了什麼。
+2. 一份簡短的排名清單(最多 3–5 項),數字要換算成人類容易理解的單位。
+3. 如果發現異常狀況,要提出來;如果一切正常,也要明確告知。
