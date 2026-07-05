@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 #
-# Hook: PostToolUseFailure → capture failure context for triage
+# Hook:PostToolUseFailure → 擷取失敗情境供後續排查
 #
-# Configure in ~/.claude/settings.json:
+# 在 ~/.claude/settings.json 裡的設定方式:
 #   "PostToolUseFailure": [{
 #     "type": "command",
 #     "command": "~/.claude/hooks/post-failure-reporter.sh",
 #     "if": "Bash(**) | Edit(**) | Write(**)"
 #   }]
 #
-# Writes a triage record under .claude/failures/ with the tool name, inputs,
-# and error message. Output is surfaced back to Claude as a user message —
-# use this to nudge it toward a recovery strategy.
+# 把工具名稱、輸入內容、錯誤訊息寫成一筆排查紀錄,放在 .claude/failures/ 底下。
+# 輸出內容會被當作使用者訊息回傳給 Claude——可以用這個把它導向一個復原策略。
 
 set -euo pipefail
 
@@ -20,7 +19,7 @@ tool=$(jq -r '.tool // "unknown"' <<< "$payload")
 input=$(jq -c '.input // {}' <<< "$payload")
 error=$(jq -r '.error // "no error message"' <<< "$payload")
 
-# Where to record the failure.
+# 這筆失敗紀錄要寫在哪裡。
 failures_dir="${PWD}/.claude/failures"
 mkdir -p "$failures_dir"
 timestamp=$(date -u +"%Y-%m-%dT%H-%M-%SZ")
@@ -34,7 +33,7 @@ jq -n \
   '{tool: $tool, timestamp: $ts, error: $error, input: $input}' \
   > "$record"
 
-# Output to stdout becomes a user message Claude sees on the next turn.
+# 輸出到 stdout 的內容,會變成 Claude 下一輪看到的使用者訊息。
 cat <<EOF
 Failure recorded at $record.
 Last tool: $tool

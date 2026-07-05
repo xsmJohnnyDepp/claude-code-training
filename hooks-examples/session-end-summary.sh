@@ -1,55 +1,55 @@
 #!/bin/bash
-# Session End Hook: Generate summary of session activity
+# Session End Hook:產生 session 活動摘要
 #
-# This hook runs when a Claude Code session ends and creates
-# a summary of what was accomplished.
+# 這個 hook 會在 Claude Code session 結束時執行,建立一份
+# 這次 session 完成了哪些工作的摘要。
 #
-# Configuration in ~/.claude/settings.json:
+# 在 ~/.claude/settings.json 裡的設定方式:
 # {
 #   "hooks": {
 #     "sessionEnd": "~/.claude/hooks/session-end-summary.sh"
 #   }
 # }
 
-# Get session directory (Claude Code sets this)
+# 取得 session 目錄(由 Claude Code 設定)
 SESSION_DIR="${CLAUDE_SESSION_DIR:-.}"
 TIMESTAMP=$(date +%Y-%m-%d_%H-%M-%S)
 SUMMARY_FILE="${SESSION_DIR}/.claude/session-summaries/${TIMESTAMP}.md"
 
-# Create summary directory if it doesn't exist
+# 摘要目錄不存在就建立
 mkdir -p "$(dirname "$SUMMARY_FILE")"
 
-# Generate summary
+# 產生摘要
 cat > "$SUMMARY_FILE" << EOF
-# Claude Code Session Summary
-**Date**: $(date +"%Y-%m-%d %H:%M:%S")
-**Duration**: ${CLAUDE_SESSION_DURATION:-Unknown}
-**Working Directory**: $(pwd)
+# Claude Code Session 摘要
+**日期**: $(date +"%Y-%m-%d %H:%M:%S")
+**時長**: ${CLAUDE_SESSION_DURATION:-Unknown}
+**工作目錄**: $(pwd)
 
-## Files Modified
+## 修改的檔案
 EOF
 
-# List files modified in this session (last hour)
+# 列出這次 session(最近一小時)修改的檔案
 if command -v git &> /dev/null; then
     echo "" >> "$SUMMARY_FILE"
-    git status --short >> "$SUMMARY_FILE" 2>/dev/null || echo "No git changes detected" >> "$SUMMARY_FILE"
+    git status --short >> "$SUMMARY_FILE" 2>/dev/null || echo "沒有偵測到 git 變更" >> "$SUMMARY_FILE"
 fi
 
-# Add git log if available
+# 如果有的話,加上 git log
 if command -v git &> /dev/null && git rev-parse --git-dir &> /dev/null; then
-    echo -e "\n## Commits This Session" >> "$SUMMARY_FILE"
-    git log --oneline --since="1 hour ago" >> "$SUMMARY_FILE" 2>/dev/null || echo "No commits in last hour" >> "$SUMMARY_FILE"
+    echo -e "\n## 這次 Session 的 Commit" >> "$SUMMARY_FILE"
+    git log --oneline --since="1 hour ago" >> "$SUMMARY_FILE" 2>/dev/null || echo "最近一小時沒有 commit" >> "$SUMMARY_FILE"
 fi
 
-# Count tool uses (if log available)
-echo -e "\n## Session Statistics" >> "$SUMMARY_FILE"
-echo "- Files in repository: $(find . -type f | wc -l)" >> "$SUMMARY_FILE"
-echo "- Lines of code: $(find . -name "*.java" -o -name "*.py" -o -name "*.js" -o -name "*.ts" | xargs wc -l 2>/dev/null | tail -1 || echo '0')" >> "$SUMMARY_FILE"
+# 統計工具使用次數(如果有紀錄的話)
+echo -e "\n## Session 統計數據" >> "$SUMMARY_FILE"
+echo "- Repository 裡的檔案數:$(find . -type f | wc -l)" >> "$SUMMARY_FILE"
+echo "- 程式碼行數:$(find . -name "*.java" -o -name "*.py" -o -name "*.js" -o -name "*.ts" | xargs wc -l 2>/dev/null | tail -1 || echo '0')" >> "$SUMMARY_FILE"
 
-# Notify user
-echo "✓ Session summary saved to: $SUMMARY_FILE"
+# 通知使用者
+echo "✓ Session 摘要已儲存至:$SUMMARY_FILE"
 
-# Optional: Open summary in editor
+# 選用:在編輯器裡打開這份摘要
 # code "$SUMMARY_FILE" || vi "$SUMMARY_FILE"
 
 exit 0

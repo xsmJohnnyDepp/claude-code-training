@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# Hook: TaskCreated → mirror to Linear
+# Hook:TaskCreated → 鏡射同步到 Linear
 #
-# Configure in ~/.claude/settings.json:
+# 在 ~/.claude/settings.json 裡的設定方式:
 #   "TaskCreated": [{ "type": "command", "command": "~/.claude/hooks/task-to-linear.sh" }]
 #
-# Hook input arrives on stdin as JSON. Output (stdout) is fed back to Claude.
-# Exit code 0 = success; non-zero = block the originating event.
+# Hook 的輸入會以 JSON 格式從 stdin 傳入。輸出(stdout)會回傳給 Claude。
+# 結束代碼 0 = 成功;非 0 = 阻擋觸發這次事件的動作。
 #
-# Required env: LINEAR_API_KEY, LINEAR_TEAM_ID
+# 需要的環境變數:LINEAR_API_KEY、LINEAR_TEAM_ID
 
 set -euo pipefail
 

@@ -1,10 +1,10 @@
 #!/bin/bash
-# PreToolUse Hook: Auto-format files before editing
+# PreToolUse Hook:編輯前自動格式化檔案
 #
-# This hook runs before the Edit tool executes and automatically
-# formats the file according to project standards.
+# 這個 hook 會在 Edit 工具執行之前先跑,依照專案標準
+# 自動格式化該檔案。
 #
-# Configuration in ~/.claude/settings.json:
+# 在 ~/.claude/settings.json 裡的設定方式:
 # {
 #   "hooks": {
 #     "preToolUse": {
@@ -13,67 +13,67 @@
 #   }
 # }
 
-# Get file path from Edit tool arguments
-# Claude Code passes tool arguments to hooks
+# 從 Edit 工具的參數取得檔案路徑
+# Claude Code 會把工具的參數傳給 hook
 FILE_PATH="$1"
 
 if [ -z "$FILE_PATH" ]; then
-    echo "No file path provided"
+    echo "沒有提供檔案路徑"
     exit 0
 fi
 
-# Skip if file doesn't exist
+# 檔案不存在就跳過
 if [ ! -f "$FILE_PATH" ]; then
     exit 0
 fi
 
-# Determine file type and format accordingly
+# 判斷檔案類型,套用對應的格式化工具
 case "$FILE_PATH" in
     *.java)
-        # Format Java files with google-java-format if available
+        # 如果有 google-java-format 就用它格式化 Java 檔案
         if command -v google-java-format &> /dev/null; then
-            echo "Formatting Java file: $FILE_PATH"
+            echo "正在格式化 Java 檔案:$FILE_PATH"
             google-java-format --replace "$FILE_PATH"
         elif [ -f "mvnw" ]; then
-            echo "Formatting Java file with Maven: $FILE_PATH"
+            echo "用 Maven 格式化 Java 檔案:$FILE_PATH"
             ./mvnw spotless:apply -Dspotless.apply.skip=false &>/dev/null || true
         fi
         ;;
     *.py)
-        # Format Python files with black if available
+        # 如果有 black 就用它格式化 Python 檔案
         if command -v black &> /dev/null; then
-            echo "Formatting Python file: $FILE_PATH"
+            echo "正在格式化 Python 檔案:$FILE_PATH"
             black "$FILE_PATH" --quiet
         elif command -v autopep8 &> /dev/null; then
-            echo "Formatting Python file with autopep8: $FILE_PATH"
+            echo "用 autopep8 格式化 Python 檔案:$FILE_PATH"
             autopep8 --in-place "$FILE_PATH"
         fi
         ;;
     *.js|*.ts|*.jsx|*.tsx)
-        # Format JavaScript/TypeScript with prettier if available
+        # 如果有 prettier 就用它格式化 JavaScript/TypeScript
         if command -v prettier &> /dev/null; then
-            echo "Formatting with Prettier: $FILE_PATH"
+            echo "用 Prettier 格式化:$FILE_PATH"
             prettier --write "$FILE_PATH" --log-level silent
         elif [ -f "node_modules/.bin/prettier" ]; then
-            echo "Formatting with local Prettier: $FILE_PATH"
+            echo "用本機的 Prettier 格式化:$FILE_PATH"
             ./node_modules/.bin/prettier --write "$FILE_PATH" --log-level silent
         fi
         ;;
     *.go)
-        # Format Go files with gofmt
+        # 用 gofmt 格式化 Go 檔案
         if command -v gofmt &> /dev/null; then
-            echo "Formatting Go file: $FILE_PATH"
+            echo "正在格式化 Go 檔案:$FILE_PATH"
             gofmt -w "$FILE_PATH"
         fi
         ;;
     *.rs)
-        # Format Rust files with rustfmt
+        # 用 rustfmt 格式化 Rust 檔案
         if command -v rustfmt &> /dev/null; then
-            echo "Formatting Rust file: $FILE_PATH"
+            echo "正在格式化 Rust 檔案:$FILE_PATH"
             rustfmt "$FILE_PATH"
         fi
         ;;
 esac
 
-# Always allow the edit to proceed
+# 一律允許這次編輯繼續進行
 exit 0

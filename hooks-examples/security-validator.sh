@@ -1,10 +1,10 @@
 #!/bin/bash
-# PreToolUse Hook: Security validation before file writes
+# PreToolUse Hook:寫入檔案前做安全性驗證
 #
-# This hook runs before Write/Edit operations and checks for
-# common security issues like hardcoded secrets.
+# 這個 hook 會在 Write/Edit 操作之前執行,檢查常見的
+# 安全性問題,例如寫死在程式碼裡的機密資訊。
 #
-# Configuration in ~/.claude/settings.json:
+# 在 ~/.claude/settings.json 裡的設定方式:
 # {
 #   "hooks": {
 #     "preToolUse": {
@@ -15,14 +15,14 @@
 # }
 
 FILE_PATH="$1"
-CONTENT="${2:-}"  # Content may be passed as second argument
+CONTENT="${2:-}"  # 內容可能會以第二個參數傳入
 
-# Skip if no file specified
+# 沒有指定檔案就跳過
 if [ -z "$FILE_PATH" ]; then
     exit 0
 fi
 
-# Create temporary file for content if not available
+# 如果沒有內容,就用暫存檔存放
 TEMP_FILE=""
 if [ -z "$CONTENT" ] && [ -f "$FILE_PATH" ]; then
     TEMP_FILE="$FILE_PATH"
@@ -30,71 +30,71 @@ elif [ -n "$CONTENT" ]; then
     TEMP_FILE=$(mktemp)
     echo "$CONTENT" > "$TEMP_FILE"
 else
-    # No content to check
+    # 沒有內容可以檢查
     exit 0
 fi
 
-# Security checks
+# 安全性檢查
 VIOLATIONS=()
 
-# Check 1: Hardcoded secrets patterns
+# 檢查 1:寫死在程式碼裡的機密資訊樣式
 if grep -qiE "(password|passwd|pwd|secret|api[_-]?key|token|auth)['\"]?\s*[=:]\s*['\"][^'\"]{8,}" "$TEMP_FILE" 2>/dev/null; then
-    # Allow if marked as safe
+    # 如果標記為安全,就放行
     if ! grep -q "# pragma: allowlist secret" "$TEMP_FILE"; then
-        VIOLATIONS+=("⚠️  Potential hardcoded secret detected")
+        VIOLATIONS+=("⚠️  偵測到疑似寫死的機密資訊")
     fi
 fi
 
-# Check 2: AWS/Cloud credentials
+# 檢查 2:AWS/雲端憑證
 if grep -qE "(AKIA|aws_access_key_id|aws_secret_access_key)" "$TEMP_FILE" 2>/dev/null; then
-    VIOLATIONS+=("🔒 AWS credentials detected")
+    VIOLATIONS+=("🔒 偵測到 AWS 憑證")
 fi
 
-# Check 3: Private keys
+# 檢查 3:私鑰
 if grep -q "BEGIN.*PRIVATE KEY" "$TEMP_FILE" 2>/dev/null; then
-    VIOLATIONS+=("🔑 Private key detected")
+    VIOLATIONS+=("🔑 偵測到私鑰")
 fi
 
-# Check 4: Database connection strings with passwords
+# 檢查 4:含密碼的資料庫連線字串
 if grep -qiE "(mysql|postgres|mongodb)://[^:]+:[^@]+@" "$TEMP_FILE" 2>/dev/null; then
-    VIOLATIONS+=("🗄️  Database connection string with password")
+    VIOLATIONS+=("🗄️  偵測到含密碼的資料庫連線字串")
 fi
 
-# Check 5: JWT tokens
+# 檢查 5:JWT token
 if grep -qE "eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\." "$TEMP_FILE" 2>/dev/null; then
-    VIOLATIONS+=("🎫 JWT token detected")
+    VIOLATIONS+=("🎫 偵測到 JWT token")
 fi
 
-# Check 6: Generic base64-encoded secrets (common pattern)
+# 檢查 6:常見的 base64 編碼機密資訊樣式
 if grep -qE "secret.*=.*['\"][A-Za-z0-9+/]{40,}={0,2}['\"]" "$TEMP_FILE" 2>/dev/null; then
-    VIOLATIONS+=("🔐 Base64-encoded secret pattern detected")
+    VIOLATIONS+=("🔐 偵測到 base64 編碼的機密資訊樣式")
 fi
 
-# Clean up temp file if created
+# 如果有建立暫存檔,就清掉
 if [ -n "$CONTENT" ]; then
     rm -f "$TEMP_FILE"
 fi
 
-# Report violations
+# 回報檢查結果
 if [ ${#VIOLATIONS[@]} -gt 0 ]; then
-    echo "❌ Security Validation Failed for: $FILE_PATH"
+    echo "❌ 安全性驗證失敗:$FILE_PATH"
     echo ""
-    echo "The following security issues were detected:"
+    echo "偵測到以下安全性問題:"
     for violation in "${VIOLATIONS[@]}"; do
         echo "  $violation"
     done
     echo ""
-    echo "Recommendations:"
-    echo "  1. Use environment variables: os.getenv('SECRET_KEY')"
-    echo "  2. Use configuration files outside version control"
-    echo "  3. Use secrets management: AWS Secrets Manager, HashiCorp Vault"
-    echo "  4. Add '# pragma: allowlist secret' if this is a false positive"
+    echo "建議做法:"
+    echo "  1. 改用環境變數:os.getenv('SECRET_KEY')"
+    echo "  2. 改用版本控制之外的設定檔"
+    echo "  3. 使用機密資訊管理工具:AWS Secrets Manager、HashiCorp Vault"
+    echo "  4. 如果這是誤判,加上 '# pragma: allowlist secret'"
     echo ""
-    echo "To proceed anyway, remove this hook temporarily or fix the issues."
+    echo "如果仍要繼續進行,請暫時移除這個 hook,或先解決上述問題。"
 
-    # Block the operation
+    # 阻擋這次操作
     exit 1
 fi
 
-# All checks passed
+# 所有檢查都通過
 exit 0
