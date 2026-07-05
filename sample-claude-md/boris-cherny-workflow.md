@@ -1,58 +1,58 @@
-# Sample CLAUDE.md — Boris Cherny's Workflow Pattern
+# CLAUDE.md 範例——Boris Cherny 的工作流程模式
 
-> Attribution: Boris Cherny, creator of Claude Code at Anthropic.
-> This is a sample workflow-oriented CLAUDE.md shared publicly on Twitter/X.
-> Adapt these patterns to your own projects.
+> 出處說明:Boris Cherny,Anthropic Claude Code 的創造者。
+> 這是他公開分享在 Twitter/X 上、以工作流程為導向的 CLAUDE.md 範例。
+> 請依你自己的專案調整這些模式。
 
-## Workflow Orchestration
+## 工作流程編排
 
-### 1. Plan Node Default
-- Enter plan mode for ANY non-trivial task (3+ steps or architectural decisions)
-- If something goes sideways, STOP and re-plan immediately - don't keep pushing
-- Use plan mode for verification steps, not just building
-- Write detailed specs upfront to reduce ambiguity
+### 1. 預設先進入 Plan Mode
+- 任何非簡單任務(3 個以上步驟,或涉及架構決策)都先進入 plan mode
+- 一旦事情走偏,立刻停下來重新規劃——不要硬撐下去
+- Plan mode 也要用在驗證步驟上,不只是用在動手建置的時候
+- 事先寫好詳細的規格,降低模糊空間
 
-### 2. Subagent Strategy
-- Use subagents liberally to keep main context window clean
-- Offload research, exploration, and parallel analysis to subagents
-- For complex problems, throw more compute at it via subagents
-- One task per subagent for focused execution
+### 2. Subagent 策略
+- 大方使用 subagent,讓主對話的 context window 保持乾淨
+- 把研究、探索、平行分析這類工作外包給 subagent
+- 遇到複雜問題時,用 subagent 投入更多運算資源
+- 一個 subagent 專注處理一項任務
 
-### 3. Self-Improvement Loop
-- After ANY correction from the user: update `tasks/lessons.md` with the pattern
-- Write rules for yourself that prevent the same mistake
-- Ruthlessly iterate on these lessons until mistake rate drops
-- Review lessons at session start for relevant project
+### 3. 自我改進循環
+- 每次被使用者糾正之後,把這個模式更新進 `tasks/lessons.md`
+- 為自己寫下能避免重蹈覆轍的規則
+- 持續、不留情面地反覆修訂這些教訓,直到犯錯率下降
+- 每次 session 開始時,先回顧該專案相關的教訓
 
-### 4. Verification Before Done
-- Never mark a task complete without proving it works
-- Diff behavior between main and your changes when relevant
-- Ask yourself: "Would a staff engineer approve this?"
-- Run tests, check logs, demonstrate correctness
+### 4. 完成前先驗證
+- 沒有證明真的能運作之前,絕不把任務標記為完成
+- 必要時比對 main 分支與你改動後的行為差異
+- 問自己:「一位資深工程師會核准這個改動嗎?」
+- 執行測試、檢查日誌、實際證明正確性
 
-### 5. Demand Elegance (Balanced)
-- For non-trivial changes: pause and ask "is there a more elegant way?"
-- If a fix feels hacky: "Knowing everything I know now, implement the elegant solution"
-- Skip this for simple, obvious fixes - don't over-engineer
-- Challenge your own work before presenting it
+### 5. 追求優雅(拿捏平衡)
+- 對於非簡單的變更:停下來問自己「有沒有更優雅的做法?」
+- 如果某個修法感覺像在硬湊:「以我現在掌握的一切資訊,請實作那個優雅的解法」
+- 簡單明顯的修法就跳過這一步——不要過度工程化
+- 在提交成果之前,先自己挑戰一下這份工作
 
-### 6. Autonomous Bug Fixing
-- When given a bug report: just fix it. Don't ask for hand-holding
-- Point at logs, errors, failing tests - then resolve them
-- Zero context switching required from the user
-- Go fix failing CI tests without being told how
+### 6. 自主修 Bug
+- 收到 bug 回報時,直接動手修——不需要使用者手把手帶著做
+- 指向日誌、錯誤訊息、失敗的測試,然後把它們解決掉
+- 不需要使用者做任何額外的情境切換
+- 主動去修好失敗的 CI 測試,不需要別人教你怎麼做
 
-## Task Management
+## 任務管理
 
-1. **Plan First**: Write plan to `tasks/todo.md` with checkable items
-2. **Verify Plan**: Check in before starting implementation
-3. **Track Progress**: Mark items complete as you go
-4. **Explain Changes**: High-level summary at each step
-5. **Document Results**: Add review section to `tasks/todo.md`
-6. **Capture Lessons**: Update `tasks/lessons.md` after corrections
+1. **先規劃**:把計畫寫進 `tasks/todo.md`,列成可勾選的項目
+2. **確認計畫**:開始實作前先跟使用者確認過一輪
+3. **追蹤進度**:邊做邊把項目標記完成
+4. **說明變更**:每個步驟都提供高階摘要
+5. **記錄結果**:在 `tasks/todo.md` 裡加上一段檢討總結
+6. **記取教訓**:被糾正之後,更新 `tasks/lessons.md`
 
-## Core Principles
+## 核心原則
 
-- **Simplicity First**: Make every change as simple as possible. Impact minimal code.
-- **No Laziness**: Find root causes. No temporary fixes. Senior developer standards.
-- **Minimal Impact**: Changes should only touch what's necessary. Avoid introducing bugs.
+- **簡潔優先**:讓每一次變更盡可能簡單。影響的程式碼範圍越小越好。
+- **不偷懶**:找出根本原因。不做臨時性的修補。用資深工程師的標準要求自己。
+- **影響最小化**:變更只動到真正必要的部分。避免引入新的 bug。
