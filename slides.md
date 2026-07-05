@@ -45,67 +45,67 @@ css: unocss
 
 <div class="pt-12">
   <span @click="$slidev.nav.next" class="px-2 py-1 rounded cursor-pointer" hover="bg-white bg-opacity-10">
-    Press Space for next page <carbon:arrow-right class="inline"/>
+    按空白鍵前往下一頁 <carbon:arrow-right class="inline"/>
   </span>
 </div>
 
 ---
 
-# Contact Info
+# 聯絡資訊
 
 Ken Kousen  
 Kousen IT, Inc.
 
 - ken.kousen@kousenit.com
 - http://www.kousenit.com
-- http://kousenit.org (blog)
-- Social Media:
+- http://kousenit.org (部落格)
+- 社群媒體：
   - [@kenkousen](https://twitter.com/kenkousen) (twitter)
   - [@kenkousen@foojay.social](https://foojay.social/@kenkousen) (mastodon)
   - [@kousenit.com](https://bsky.app/profile/kousenit.com) (bluesky)
-- *Tales from the jar side* (free newsletter)
+- *Tales from the jar side*（免費電子報）
   - https://kenkousen.substack.com
   - https://youtube.com/@talesfromthejarside
 
 ---
 
-# Course Overview
+# 課程概覽
 
 <v-clicks>
 
-- **Duration**: 5 hours of hands-on learning
-- **Format**: Instructor-led with multiple labs
-- **Hands-on Labs**: Real codebases in Python, JavaScript, Java
-- **Prerequisites**: Command-line experience, development background
+- **時長**：5 小時實作學習
+- **形式**：講師帶領,搭配多個 Lab
+- **實作 Lab**：Python、JavaScript、Java 的真實程式碼庫
+- **先備知識**：命令列使用經驗、開發背景
 
 </v-clicks>
 
 ---
 
-# Topics Covered
+# 涵蓋主題
 
 <v-clicks>
 
-- **Foundation**: Installation, surfaces, CLI basics, code exploration
-- **Core Skills**: Testing, documentation, git operations
-- **Customization**: CLAUDE.md, skills, hooks, output styles
-- **Extensibility**: Plugins, MCP integration
-- **Advanced**: Effort Levels, Plan Mode, Ultraplan, Subagents, Agent Teams, Dynamic Workflows, SDKs
+- **基礎**：安裝、操作介面、CLI 基本操作、程式碼探索
+- **核心技能**：測試、文件撰寫、git 操作
+- **客製化**：CLAUDE.md、skills、hooks、output styles
+- **擴充性**：Plugins、MCP 整合
+- **進階**：Effort Levels、Plan Mode、Ultraplan、Subagents、Agent Teams、動態工作流程、SDKs
 
 </v-clicks>
 
 ---
 
-# What is Claude Code?
+# 什麼是 Claude Code？
 
 <v-clicks>
 
-- AI development tool across **5 primary surfaces** (CLI, VS Code, JetBrains, Desktop, Web) plus integrations (Slack, Chrome, iOS, GitHub Actions, GitLab CI/CD)
-- Context-aware codebase understanding
-- Autonomous, collaborative, and **multi-agent** modes
-- Multi-language support with **LSP code intelligence**
-- Integrated git operations
-- **Extensible**: Skills, Plugins, MCP, Hooks
+- 橫跨 **5 種主要操作介面**（CLI、VS Code、JetBrains、Desktop、Web）的 AI 開發工具,另外還有整合（Slack、Chrome、iOS、GitHub Actions、GitLab CI/CD）
+- 具備情境感知的程式碼庫理解能力
+- 自主、協作、以及**多代理（multi-agent）**模式
+- 支援多種語言,具備 **LSP 程式碼智慧**
+- 內建 git 操作
+- **可擴充**：Skills、Plugins、MCP、Hooks
 
 </v-clicks>
 
@@ -115,17 +115,17 @@ image: https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&
 backgroundSize: cover
 ---
 
-# Five Surfaces
+# 五種操作介面
 
 <v-clicks>
 
-- **CLI (Terminal)** — Full-featured, primary interface
-- **VS Code Extension** — Inline diffs, @-mentions, plan review
-- **JetBrains Plugin** — IntelliJ, PyCharm, WebStorm
-- **Desktop App** — Native Mac/Windows with visual diffs, scheduling, connectors
-- **Web (claude.ai/code)** — Browser-based, no local setup required
+- **CLI（終端機）** — 功能最完整的主要介面
+- **VS Code 擴充套件** — 行內差異比對、@-mentions、計畫審閱
+- **JetBrains 外掛** — IntelliJ、PyCharm、WebStorm
+- **Desktop App** — 原生 Mac/Windows 應用,含視覺化差異比對、排程、連接器
+- **Web（claude.ai/code）** — 瀏覽器操作,不需要本機設定
 
-Local surfaces share: settings, CLAUDE.md, MCP servers, skills, and hooks. Web sessions only inherit repo-committed config — not user-level `~/.claude` settings.
+本機介面共用：settings、CLAUDE.md、MCP servers、skills、hooks。Web session 只會繼承 repo 內已提交的設定,不會套用使用者層級的 `~/.claude` 設定。
 
 </v-clicks>
 
@@ -135,69 +135,69 @@ Local surfaces share: settings, CLAUDE.md, MCP servers, skills, and hooks. Web s
 
 <v-clicks>
 
-- **Three tabs**: Chat (general), Cowork (background agent), Code (interactive coding)
-- **Visual diff review** with inline comments and "Review code" button
-- **Live app preview** with embedded browser and auto-verify
-- **Scheduled tasks** — persistent, local, survives restarts
-- **Connectors** — GitHub, Slack, Linear, Notion, Google Calendar
-- **Computer use** (research preview) — Claude controls screen on macOS/Windows
-- **Parallel sessions** with automatic git worktree isolation
+- **三個分頁**：Chat（一般對話）、Cowork（背景代理）、Code（互動式寫程式）
+- **視覺化差異比對**，含行內留言與「Review code」按鈕
+- **即時應用程式預覽**，內嵌瀏覽器並自動驗證
+- **排程任務** — 常駐、本機執行、重啟後仍保留
+- **連接器** — GitHub、Slack、Linear、Notion、Google Calendar
+- **Computer use**（研究預覽版）— Claude 可在 macOS/Windows 上操控畫面
+- **平行 session**，自動用 git worktree 隔離
 
 </v-clicks>
 
 ---
 
-# Claude Code on the Web
+# Web 版 Claude Code
 
 <v-clicks>
 
-- **claude.ai/code** — Run tasks on Anthropic cloud infrastructure
-- **`--remote` flag**: Start a web session from CLI: `claude --remote "Fix the auth bug"`
-- **Diff view**: Review changes file-by-file before creating PRs
-- **Auto-fix PRs**: Claude responds to CI failures and review comments automatically
-  - **Caveat**: Replies post under your account — may trigger automation (Atlantis, Actions)
-- **`/teleport`**: Pull web sessions back to your local terminal
-- **Setup**: Connect GitHub, install Claude GitHub App, select environment
-- Also accessible from **Claude iOS and Android apps**
+- **claude.ai/code** — 在 Anthropic 雲端基礎架構上執行任務
+- **`--remote` 旗標**：從 CLI 啟動 web session：`claude --remote "Fix the auth bug"`
+- **差異檢視畫面**：建立 PR 前逐檔審閱變更
+- **自動修復 PR**：Claude 會自動回應 CI 失敗與審閱留言
+  - **注意事項**：回覆會用你的帳號發佈——可能會觸發自動化流程（Atlantis、Actions）
+- **`/teleport`**：把 web session 拉回本機終端機
+- **設定方式**：連接 GitHub、安裝 Claude GitHub App、選擇環境
+- 也可以從 **Claude iOS 與 Android app** 使用
 
 </v-clicks>
 
 ---
 
-# Integrations & Headless Surfaces
+# 整合功能與無介面（Headless）操作環境
 
 <v-clicks>
 
-- **Slack** — invoke Claude Code in channels and threads
-- **Chrome extension** — page-aware assistance in the browser
-- **iOS app** — read sessions, dispatch work, review diffs from your phone
-- **GitHub Actions** — `anthropics/claude-code-action` for PR reviews, auto-fix, scripted workflows
-- **GitLab CI/CD** — official integration for pipelines
-- **No clean handoff** from Desktop *Code* tab back to terminal as of writing — plan accordingly
+- **Slack** — 在頻道與討論串中呼叫 Claude Code
+- **Chrome 擴充套件** — 在瀏覽器中提供感知頁面內容的協助
+- **iOS app** — 從手機讀取 session、派發任務、審閱差異
+- **GitHub Actions** — 用 `anthropics/claude-code-action` 做 PR 審閱、自動修復、腳本化工作流程
+- **GitLab CI/CD** — 官方 pipeline 整合
+- **目前尚無**從 Desktop *Code* 分頁順暢交接回終端機的方式——請自行規劃
 
 </v-clicks>
 
-Surface handoff slash commands you'll meet again later:
-- `/desktop` (alias `/app`) — terminal → desktop *Code* tab *(macOS / Windows)*
-- `/teleport` (alias `/tp`) — web → terminal
-- `/remote-control` (alias `/rc`) — make terminal session controllable from claude.ai
+之後還會再遇到這些操作介面切換用的斜線指令：
+- `/desktop`（別名 `/app`）— 終端機 → desktop *Code* 分頁 *(macOS / Windows)*
+- `/teleport`（別名 `/tp`）— web → 終端機
+- `/remote-control`（別名 `/rc`）— 讓終端機 session 可從 claude.ai 遠端操控
 
 ---
 
-# Dispatch & Remote Control
+# Dispatch 與 Remote Control
 
 <v-clicks>
 
 ### Dispatch
-- Send tasks from your **phone** to your **Desktop app**
-- Dispatch routes dev tasks to Code tab, others to Cowork
-- Push notification when done or needs approval
+- 從**手機**把任務送到**Desktop app**
+- Dispatch 會把開發任務導向 Code 分頁,其他任務導向 Cowork
+- 完成或需要核准時會推播通知
 
 ### Remote Control
-- Continue a **running CLI session** from phone or browser
-- `claude --rc` to start with Remote Control enabled
-- `/remote-control` to enable mid-session
-- Session runs locally — web/mobile is just a window into it
+- 從手機或瀏覽器繼續**執行中的 CLI session**
+- `claude --rc` 啟動時就開啟 Remote Control
+- `/remote-control` 可在 session 進行中隨時開啟
+- Session 仍在本機執行——web/手機只是一個操控視窗
 
 </v-clicks>
 
@@ -207,12 +207,12 @@ Surface handoff slash commands you'll meet again later:
 
 <v-clicks>
 
-- **Cloud-based planning** for complex, codebase-wide changes
-- Launch: `/ultraplan migrate the auth service from sessions to JWTs`
-- Or include "ultraplan" in any prompt
-- Claude drafts the plan in the cloud while **you keep working locally**
-- **Browser review**: Inline comments, emoji reactions, outline navigation
-- **Execute options**: Run in cloud (creates PR) or teleport back to terminal
+- 針對複雜、橫跨整個程式碼庫的變更提供**雲端規劃**
+- 啟動方式：`/ultraplan migrate the auth service from sessions to JWTs`
+- 或在任何提示詞中加入「ultraplan」
+- Claude 在雲端草擬計畫,**你可以同時繼續在本機工作**
+- **瀏覽器審閱**：行內留言、表情符號反應、大綱導覽
+- **執行選項**：在雲端執行（會建立 PR）或 teleport 回終端機
 
 </v-clicks>
 
@@ -225,68 +225,68 @@ Terminal status indicators:
 
 ---
 
-# When NOT to Use Claude Code
+# 什麼時候不該用 Claude Code
 
 <v-clicks>
 
-- **One-line edits you already know how to make** — typing is faster than prompting
-- **Highly regulated codebases** without an enterprise plan + audit trail in place
-- **Tasks needing real-time human judgment** (UX copy decisions, brand voice, legal review)
-- **Production incidents under time pressure** — pair with a human, don't drive solo
-- **Learning a new language/framework** — let the friction teach you first
-- **When you can't review the diff** — if you won't read it, don't ship it
+- **你已經知道怎麼改的單行修改** — 直接打字比下提示詞快
+- **高度受監管的程式碼庫**，若還沒有企業方案 + 稽核紀錄機制
+- **需要即時人類判斷的任務**（UX 文案決策、品牌語氣、法務審查）
+- **有時間壓力的正式環境事故** — 要和真人搭配處理,不要單靠它獨立處理
+- **學習新語言/框架時** — 先讓自己碰點阻力,學習效果才好
+- **你沒辦法審閱 diff 的時候** — 不打算看的東西,就不要上線
 
 </v-clicks>
 
-The right question isn't "can Claude do this?" — it's "will I understand what shipped?"
+真正該問的問題不是「Claude 能不能做這件事」,而是「上線的東西我看得懂嗎」。
 
 ---
 
-# Subscription Tiers
+# 訂閱方案
 
 <v-clicks>
 
-- **Pro** — $20/mo · ~10-40 prompts per 5h · Sonnet (current default model)
-- **Max 5x** — $100/mo · ~50-200 prompts per 5h · Sonnet or Opus
-- **Max 20x** — $200/mo · ~200-800 prompts per 5h · Sonnet or Opus
-- **Team** — shared seats, central billing, admin controls
-- **Enterprise** — SSO, audit, custom retention, Bedrock / Vertex / Foundry routing
-- Opus uses ~5× the credits of Sonnet; limits reset every 5 hours
-- API path: pre-paid credits via Console; auto-creates a "Claude Code" workspace for cost tracking
+- **Pro** — $20/月 · 每 5 小時約 10-40 次提示詞 · Sonnet（目前預設模型）
+- **Max 5x** — $100/月 · 每 5 小時約 50-200 次提示詞 · Sonnet 或 Opus
+- **Max 20x** — $200/月 · 每 5 小時約 200-800 次提示詞 · Sonnet 或 Opus
+- **Team** — 共用席位、集中計費、管理者控制
+- **Enterprise** — SSO、稽核、自訂資料保留、Bedrock / Vertex / Foundry 路由
+- Opus 的用量約為 Sonnet 的 5 倍；額度每 5 小時重置一次
+- API 使用方式：透過 Console 預付額度；會自動建立一個「Claude Code」workspace 以便追蹤成本
 
 </v-clicks>
 
-📖 **Full details**: [Using Claude Code with your Pro or Max plan](https://support.anthropic.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)
+📖 **完整說明**：[Using Claude Code with your Pro or Max plan](https://support.anthropic.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)
 
 ---
 
-# Picking a Model
+# 選擇模型
 
 <v-clicks>
 
-| Tier | When to reach for it |
+| 等級 | 適用時機 |
 |---|---|
-| **Opus** (top tier) | Architecture decisions, multi-file refactors, hard debugging, agent orchestration |
-| **Sonnet** (default daily driver) | Most coding, exploration, doc generation |
-| **Haiku** (fastest/cheapest) | Fast loops, batch operations, hooks, classifiers, cheap tool calls |
+| **Opus**（最高階） | 架構決策、跨多檔案重構、困難除錯、代理協調 |
+| **Sonnet**（預設日常主力） | 大部分寫程式、探索、文件產出 |
+| **Haiku**（最快/最便宜） | 快速迭代、批次操作、hooks、分類器、低成本工具呼叫 |
 
-- **Switch mid-conversation**: `Alt+P` / `Option+P`, or `/model` (press `s` for this session only, `d` to set the default for new sessions)
-- **Set per session at launch**: `claude --model opus`
-- **Effort levels** (`/effort low\|medium\|high\|xhigh`) are orthogonal — control depth on whichever model you picked
+- **對話中途切換**：`Alt+P` / `Option+P`，或 `/model`（按 `s` 只套用本次 session、按 `d` 設為新 session 的預設值）
+- **啟動時指定 session 模型**：`claude --model opus`
+- **Effort levels**（`/effort low\|medium\|high\|xhigh`）是獨立的維度——無論選哪個模型都能控制思考深度
 
 </v-clicks>
 
-Run `/model` to see what's current — the lineup advances often (Opus 4.8 and the Fable family are the latest as of this writing; the current Opus defaults to **high** effort).
+執行 `/model` 可查看目前狀態——模型陣容經常更新（截稿當下最新的是 Opus 4.8 與 Fable 系列；目前的 Opus 預設是 **high** effort）。
 
-Rule of thumb: Sonnet first. Reach for Opus when you've already failed once on Sonnet, not preemptively.
+經驗法則：先用 Sonnet。等 Sonnet 已經失敗過一次,再換 Opus,不要一開始就搶先用。
 
 ---
 
-# Enterprise Providers
+# 企業版供應商
 
 <v-clicks>
 
-Three first-class providers for enterprises that need their own infrastructure:
+三家提供第一級支援、適合需要自建基礎架構的企業使用：
 
 - **AWS Bedrock** — `CLAUDE_CODE_USE_BEDROCK=1`
 - **Google Vertex AI** — `CLAUDE_CODE_USE_VERTEX=1`
@@ -296,48 +296,48 @@ Three first-class providers for enterprises that need their own infrastructure:
 
 <v-clicks>
 
-⚠️ **Gotcha — short model aliases (`opus`, `sonnet`) often resolve to a *previous-generation* model on all three providers, lagging the latest by a version.**
+⚠️ **注意——簡短的模型別名(`opus`、`sonnet`)在這三家供應商上,通常會對應到*上一代*模型,比最新版慢一個世代。**
 
-Don't rely on the alias if you need the newest model — pin an explicit version ID and check your provider's model catalog for the exact string:
+如果需要最新模型,不要依賴別名——請釘選明確的版本 ID,並查詢你所用供應商的模型目錄取得正確字串：
 ```bash
 ANTHROPIC_MODEL=claude-opus-4-8         # explicit version, not the bare "opus" alias
 ANTHROPIC_MODEL=claude-sonnet-4-6       # explicit version, not the bare "sonnet" alias
 ```
 
-Auth via the cloud provider's IAM, not an Anthropic API key. LLM gateway pattern: `ANTHROPIC_BASE_URL` + `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`.
+驗證方式是透過雲端供應商的 IAM,而非 Anthropic API key。LLM gateway 模式：`ANTHROPIC_BASE_URL` + `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`。
 
 </v-clicks>
 
 ---
 
-# Installation
+# 安裝方式
 
 <v-clicks>
 
-- **Recommended** (macOS / Linux / WSL): native installer, auto-updates
+- **建議做法**（macOS / Linux / WSL）：原生安裝程式,自動更新
   ```bash
   curl -fsSL https://claude.ai/install.sh | bash
   ```
-- **Homebrew** (macOS): `brew install --cask claude-code` *(manual upgrade)*
-- **WinGet** (Windows): `winget install Anthropic.ClaudeCode` *(manual upgrade)*
-- **Linux packages**: `apt`, `dnf`, `apk` for Debian / Fedora / RHEL / Alpine
-- **Advanced** (legacy): `npm install -g @anthropic-ai/claude-code`
-- Verify: `claude --version`
+- **Homebrew**（macOS）：`brew install --cask claude-code` *(需手動升級)*
+- **WinGet**（Windows）：`winget install Anthropic.ClaudeCode` *(需手動升級)*
+- **Linux 套件**：Debian / Fedora / RHEL / Alpine 分別用 `apt`、`dnf`、`apk`
+- **進階做法（舊式）**：`npm install -g @anthropic-ai/claude-code`
+- 驗證安裝：`claude --version`
 
 </v-clicks>
 
-The `claude` binary is itself native — npm is no longer the primary path.
+`claude` 執行檔本身就是原生程式——npm 已不再是主要安裝途徑。
 
 ---
 
-# Creating Projects from Scratch
+# 從零開始建立專案
 
 <v-clicks>
 
-- **Start from nothing**: Empty directory + idea = working application
-- **Iterative development**: Concept → foundation → enhancements
-- **Full-stack creation**: UI, logic, styling, tests in one session
-- **Real example**: Our `lyrics-trainer` exercise started exactly this way
+- **從無到有**：空目錄 + 一個點子 = 可運作的應用程式
+- **迭代式開發**：概念 → 基礎架構 → 功能強化
+- **全端建立**：UI、邏輯、樣式、測試,一次 session 全部完成
+- **實際案例**：我們的 `lyrics-trainer` 練習就是這樣起頭的
 
 </v-clicks>
 
@@ -350,16 +350,16 @@ with Next, Previous, and Play buttons"
 
 ---
 
-# Operation Modes
+# 操作模式
 
 <v-clicks>
 
-- **Command Mode** (default) - Interactive conversation
-- **Auto-Accept Mode** (Shift+Tab) - Autonomous execution
-- **Plan Mode** (`/plan` or cycle with `Shift+Tab`) - Review plans before execution
-- **Auto Mode** - Safety classifier eliminates permission prompts (opt-in)
-- **Effort levels**: `/effort low|medium|high|xhigh` to control reasoning depth
-- **Model switch**: `Alt+P` / `Option+P`, or `/model`, to change models mid-conversation
+- **命令模式**（預設）— 互動式對話
+- **自動接受模式**（Shift+Tab）— 自主執行
+- **Plan Mode**（`/plan` 或用 `Shift+Tab` 循環切換）— 執行前先審閱計畫
+- **Auto Mode** — 安全分類器會消除權限提示（需自行選用啟用）
+- **Effort levels**：`/effort low|medium|high|xhigh` 控制推理深度
+- **切換模型**：`Alt+P` / `Option+P`，或 `/model`，可在對話中途切換模型
 
 </v-clicks>
 
@@ -369,28 +369,28 @@ image: https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0
 backgroundSize: cover
 ---
 
-# Core Productivity Features
+# 核心生產力功能
 
 <div class="text-center mt-20">
   <h2 class="text-4xl font-bold text-white bg-black bg-opacity-60 px-6 py-3 rounded-lg">
-    Get Productive Immediately
+    立刻提升生產力
   </h2>
   <p class="text-xl text-white bg-black bg-opacity-60 px-4 py-2 rounded mt-4">
-    Essential features for daily development work
+    日常開發工作的核心功能
   </p>
 </div>
 
 ---
 
-# Code Exploration
+# 程式碼探索
 
 <v-clicks>
 
-- Find files, functions, patterns
-- Understand system architecture
-- Trace dependencies
-- Identify frameworks
-- Reference specific files with `@path/to/file.java`
+- 尋找檔案、函式、模式
+- 理解系統架構
+- 追蹤相依關係
+- 辨識所用框架
+- 用 `@path/to/file.java` 指定特定檔案
 
 </v-clicks>
 
@@ -402,14 +402,14 @@ backgroundSize: cover
 
 ---
 
-# Test Generation
+# 測試產生
 
 <v-clicks>
 
-- Unit test creation
-- Edge case identification
-- Integration tests
-- Mock object setup
+- 建立單元測試
+- 找出邊界案例
+- 整合測試
+- 設定 mock 物件
 
 </v-clicks>
 
@@ -420,23 +420,23 @@ backgroundSize: cover
 
 ---
 
-# Refactoring, Docs, Debugging
+# 重構、文件、除錯
 
 <v-clicks>
 
-### Refactoring
+### 重構
 ```bash
 "Convert all callbacks in @src/api/ to async/await"
 "Replace the manual JSON parsing with Jackson annotations"
 ```
 
-### Documentation
+### 文件
 ```bash
 "Generate JavaDoc for every public method in UserService"
 "Write a README.md from the current package.json scripts and folder layout"
 ```
 
-### Debugging
+### 除錯
 ```bash
 "Here's the stack trace — trace it back to the root cause and propose a fix"
 "@logs/2026-05-08.log shows three different errors. Group them by likely cause."
@@ -444,21 +444,21 @@ backgroundSize: cover
 
 </v-clicks>
 
-Pattern: name the *file or symbol*, state the *outcome*, and let Claude pick the steps.
+模式：點出*檔案或符號*、說明*想要的結果*,把步驟怎麼做交給 Claude 決定。
 
 ---
 layout: image-right
 image: https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80
 ---
 
-# Git Integration
+# Git 整合
 
 <v-clicks>
 
-- Commit message generation
-- Branch management
-- Merge conflict resolution
-- Pull request creation
+- 產生 commit 訊息
+- 分支管理
+- 合併衝突解決
+- 建立 pull request
 
 </v-clicks>
 
@@ -469,14 +469,14 @@ image: https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&
 
 ---
 
-# Multi-Tool Workflows
+# 多工具工作流程
 
 <v-clicks>
 
-- **Batch operations**: Call multiple tools in single response
-- **Parallel execution**: Run git status + diff + log simultaneously
-- **Performance optimization**: Reduces round-trips
-- **Complex workflows**: Chain dependent operations
+- **批次操作**：一次回應內呼叫多個工具
+- **平行執行**：同時執行 git status + diff + log
+- **效能最佳化**：減少來回溝通次數
+- **複雜工作流程**：串接有相依關係的操作
 
 </v-clicks>
 
@@ -488,7 +488,7 @@ image: https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&
 "Check all test files and their coverage simultaneously"
 ```
 
-💡 **Pro tip**: Request "in parallel" for faster execution
+💡 **小技巧**：要求「平行處理（in parallel）」可以加快執行速度
 
 ---
 
@@ -498,44 +498,44 @@ image: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0
 backgroundSize: cover
 ---
 
-# Essential Workflow Tools
+# 必備工作流程工具
 
 <div class="text-center mt-20">
   <h2 class="text-4xl font-bold text-white bg-black bg-opacity-60 px-6 py-3 rounded-lg">
-    Customize Your Experience
+    打造專屬於你的使用體驗
   </h2>
   <p class="text-xl text-white bg-black bg-opacity-60 px-4 py-2 rounded mt-4">
-    Session management and personalization
+    Session 管理與個人化設定
   </p>
 </div>
 
 ---
 
-# CLAUDE.md Files
+# CLAUDE.md 檔案
 
 <v-clicks>
 
-- **Project memory**: `./CLAUDE.md` (shared with team)
-- **User memory**: `~/.claude/CLAUDE.md` (personal preferences)
-- **Rules directory**: `.claude/rules/` for organized project rules
-- Auto-discovered up directory tree
-- **Quick add**: Start input with `#` to add memory
-- **Automatic memory**: Claude records and recalls across sessions
-- **Commands**: `/memory` to edit, `/init` to bootstrap
-- **Import files**: Use `@path/to/import` syntax
+- **專案記憶**：`./CLAUDE.md`（與團隊共用）
+- **使用者記憶**：`~/.claude/CLAUDE.md`（個人偏好設定）
+- **規則目錄**：`.claude/rules/` 用來整理歸類專案規則
+- 會自動往上層目錄搜尋
+- **快速新增**：輸入開頭打 `#` 即可新增記憶
+- **自動記憶**：Claude 會跨 session 記錄並回想內容
+- **指令**：`/memory` 編輯、`/init` 初始化建立
+- **匯入檔案**：使用 `@path/to/import` 語法
 
 </v-clicks>
 
 ---
 
-# AGENTS.md vs CLAUDE.md (the trap)
+# AGENTS.md vs CLAUDE.md（陷阱所在）
 
 <v-clicks>
 
-- **`AGENTS.md`** is the convention for *other* tools (Codex, etc.)
-- **Claude Code does NOT natively read `AGENTS.md`** — only `CLAUDE.md` (open issue [#6235](https://github.com/anthropics/claude-code/issues/6235))
-- A repo with both files looks bilingual but is silently single-language to Claude Code
-- **Bridge pattern** — reference `AGENTS.md` from `CLAUDE.md` so Claude Code picks it up:
+- **`AGENTS.md`** 是*其他*工具（Codex 等）的慣例檔名
+- **Claude Code 原生並不會讀取 `AGENTS.md`**——只會讀 `CLAUDE.md`（相關未解決議題 [#6235](https://github.com/anthropics/claude-code/issues/6235)）
+- 一個同時有兩個檔案的 repo 看起來像雙語支援,但對 Claude Code 來說其實默默只吃到單一語言的內容
+- **橋接模式（Bridge pattern）**——在 `CLAUDE.md` 裡引用 `AGENTS.md`，讓 Claude Code 也能讀到：
 
 ```markdown
 # CLAUDE.md
@@ -545,20 +545,20 @@ backgroundSize: cover
 See @AGENTS.md for conventions shared with Codex and other agentic tools.
 ```
 
-- The `@` import keeps a single source of truth without duplicating content
+- `@` 匯入語法能維持單一事實來源,不必重複內容
 
 </v-clicks>
 
 ---
 
-# Custom Statusline
+# 自訂 Statusline
 
 <v-clicks>
 
-- **Configure context display**: `~/.claude/settings.json` or `/statusline`
-- Shows git branch, status, working directory, custom info
-- Keeps important context visible without asking
-- Reduces repetitive status checks
+- **設定狀態列顯示內容**：`~/.claude/settings.json` 或 `/statusline`
+- 顯示 git 分支、狀態、工作目錄、自訂資訊
+- 讓重要情境資訊隨時可見,不用另外詢問
+- 減少重複的狀態確認動作
 
 </v-clicks>
 
@@ -575,35 +575,35 @@ See @AGENTS.md for conventions shared with Codex and other agentic tools.
 }
 ```
 
-Perfect for teams wanting standardized context visibility
+非常適合想要統一團隊狀態列顯示格式的團隊
 
 ---
 
-# Slash Commands (Four Categories)
+# 斜線指令（四種類別）
 
 <v-clicks>
 
-- **Built-in** — `/help`, `/clear`, `/compact`, `/init`, `/memory`, `/permissions`, `/agents`, `/config`, `/plan`, `/login`, `/mcp`, … (~30 and growing)
-- **Custom (now merged into skills)** — `.claude/commands/<name>.md` still works; skills are the modern path
-- **Skill-derived** — any skill with `user-invocable: true` exposes `/<skill-name>`
-- **Plugin-supplied** — installed plugins contribute their own commands
-- **Discovery**: `/help` lists current commands; `/` completion as you type
-- **Conflict rule**: if a command and a skill share a name, the skill wins
-- **Scope**: project (`.claude/`) shares with team; user (`~/.claude/`) is personal
+- **內建指令** — `/help`、`/clear`、`/compact`、`/init`、`/memory`、`/permissions`、`/agents`、`/config`、`/plan`、`/login`、`/mcp`……（約 30 個,持續增加中）
+- **自訂指令（現已併入 skills）** — `.claude/commands/<name>.md` 仍然可用；skills 是現代化的做法
+- **由 Skill 衍生** — 任何設定 `user-invocable: true` 的 skill 都會產生對應的 `/<skill-name>`
+- **由 Plugin 提供** — 安裝的 plugin 會貢獻自己的指令
+- **探索方式**：`/help` 列出目前所有指令；打字時可用 `/` 自動完成
+- **衝突規則**：如果指令和 skill 同名,skill 優先
+- **作用範圍**：專案層級（`.claude/`）與團隊共用；使用者層級（`~/.claude/`）為個人專屬
 
 </v-clicks>
 
-Don't memorize the catalog — it changes monthly. Learn the categories and let `/help` enumerate.
+不用死背整份清單——它每個月都在變。學會分類邏輯,讓 `/help` 幫你列出目前有哪些。
 
 ---
 
-# Creating Custom Commands
+# 建立自訂指令
 
 <v-clicks>
 
-- **Simple commands**: Just a markdown file — no frontmatter needed
-- **Skills**: Add YAML frontmatter for model, effort, tools, paths
-- **Use `$ARGUMENTS`** or `$0`, `$1` for dynamic content
+- **簡單指令**：只要一個 markdown 檔案——不需要 frontmatter
+- **Skills**：加上 YAML frontmatter 指定 model、effort、tools、paths
+- **使用 `$ARGUMENTS`** 或 `$0`、`$1` 帶入動態內容
 
 </v-clicks>
 
@@ -619,7 +619,7 @@ echo "Fix issue #$ARGUMENTS" > ~/.claude/commands/fix.md
 # Usage: /service User  or  /fix 123
 ```
 
-Real-world example:
+實際案例：
 ```markdown
 # ~/.claude/commands/docs.md
 Update both the README.md and CLAUDE.md files as appropriate.
@@ -629,43 +629,43 @@ CLAUDE.md file as though the user invoked the init task.
 
 ---
 
-# Hooks & Automation
+# Hooks 與自動化
 
 <v-clicks>
 
-- **Event-driven workflow automation** with four hook types:
-  - **Command hooks**: Run shell commands on events
-  - **HTTP hooks**: POST JSON to a URL endpoint
-  - **Prompt hooks**: Ask Claude for yes/no decisions
-  - **Agent hooks**: Spawn subagents to verify conditions
-- **Conditional hooks**: `if` field filters when hooks run (permission rule syntax)
-- **PreToolUse**: Modify tool inputs, block dangerous operations
-- **Security controls**: Validate and filter operations before they run
-- **Configuration**: `~/.claude/settings.json` or `.claude/settings.json`
+- **事件驅動的工作流程自動化**,共有四種 hook 類型：
+  - **Command hooks**：事件發生時執行 shell 指令
+  - **HTTP hooks**：把 JSON POST 到指定網址端點
+  - **Prompt hooks**：請 Claude 做是/否的判斷
+  - **Agent hooks**：派生 subagent 來驗證條件
+- **條件式 hooks**：`if` 欄位可篩選 hook 何時觸發（採用權限規則語法）
+- **PreToolUse**：修改工具輸入內容、封鎖危險操作
+- **安全控管**：操作執行前先驗證並過濾
+- **設定位置**：`~/.claude/settings.json` 或 `.claude/settings.json`
 
 </v-clicks>
 
 ---
 
-# Hook Examples
+# Hook 範例
 
 <v-clicks>
 
-### Security validation (block dangerous edits)
+### 安全驗證（封鎖危險的編輯操作）
 ```json
 { "hooks": { "PreToolUse": [{
   "type": "command", "command": "validate-edit.sh", "if": "Edit(**)"
 }] } }
 ```
 
-### Workflow automation (auto-format on write)
+### 工作流程自動化（寫入時自動格式化）
 ```json
 { "hooks": { "PreToolUse": [{
   "type": "command", "command": "prettier --write $FILE", "if": "Write(**)"
 }] } }
 ```
 
-### Session lifecycle (report on end)
+### Session 生命週期（結束時產生報告）
 ```json
 { "hooks": { "SessionEnd": [{
   "type": "command", "command": "generate-session-report.sh"
@@ -674,37 +674,37 @@ CLAUDE.md file as though the user invoked the init task.
 
 </v-clicks>
 
-**Important**: Treat hook feedback as user input — Claude adjusts if blocked.
+**重要**：把 hook 的回饋當成使用者輸入來看待——被阻擋時 Claude 會自行調整。
 
 ---
 
-# Hook Events
+# Hook 事件
 
 <v-clicks>
 
-- **Session**: `SessionStart`, `SessionEnd`, `InstructionsLoaded`
-- **Tools**: `PreToolUse`, `PostToolUse`, `PermissionRequest`, `PermissionDenied`
-- **Teams**: `TeammateIdle`, `TaskCreated`, `TaskCompleted`
-- **Files**: `FileChanged`, `CwdChanged`, `WorktreeCreate`, `WorktreeRemove`
-- **Config**: `ConfigChange`, `Notification`
-- **Context**: `PreCompact`, `PostCompact`
-- **Output**: `MessageDisplay` — transform or hide assistant message text
-- **MCP**: `Elicitation`, `ElicitationResult`
-- **Agent-level hooks**: Skills and agents define their own hooks in frontmatter
+- **Session 類**：`SessionStart`、`SessionEnd`、`InstructionsLoaded`
+- **工具類**：`PreToolUse`、`PostToolUse`、`PermissionRequest`、`PermissionDenied`
+- **團隊類**：`TeammateIdle`、`TaskCreated`、`TaskCompleted`
+- **檔案類**：`FileChanged`、`CwdChanged`、`WorktreeCreate`、`WorktreeRemove`
+- **設定類**：`ConfigChange`、`Notification`
+- **情境類**：`PreCompact`、`PostCompact`
+- **輸出類**：`MessageDisplay` — 轉換或隱藏助理訊息文字
+- **MCP 類**：`Elicitation`、`ElicitationResult`
+- **代理層級 hooks**：Skills 與 agents 可在各自的 frontmatter 中定義自己的 hooks
 
 </v-clicks>
 
 ---
 
-# Customizable Keybindings
+# 可自訂的鍵盤快速鍵
 
 <v-clicks>
 
-- **`/keybindings`** command to configure keyboard shortcuts
-- **Config file**: `~/.claude/keybindings.json`
-- Remap any action to preferred key combinations
-- **`chat:newline`** action for configurable multi-line input
-- **Argument shorthand**: `$0`, `$1` in custom commands (not just `$ARGUMENTS`)
+- **`/keybindings`** 指令用來設定鍵盤快速鍵
+- **設定檔位置**：`~/.claude/keybindings.json`
+- 可將任何動作重新綁定到偏好的按鍵組合
+- **`chat:newline`** 動作可設定多行輸入的觸發鍵
+- **參數簡寫**：自訂指令中可用 `$0`、`$1`（不只是 `$ARGUMENTS`）
 
 </v-clicks>
 
@@ -717,21 +717,21 @@ CLAUDE.md file as though the user invoked the init task.
 }
 ```
 
-Key shortcuts: `Ctrl+B` (background), `Ctrl+X Ctrl+K` (kill agents), `Ctrl+X Ctrl+E` (external editor)
+常用快速鍵：`Ctrl+B`（背景執行）、`Ctrl+X Ctrl+K`（終止代理）、`Ctrl+X Ctrl+E`（外部編輯器）
 
 ---
 
-# LSP: Code Intelligence
+# LSP：程式碼智慧
 
 <v-clicks>
 
-- **Language Server Protocol** integration for precise code navigation
-- **Go to definition**: Jump to where symbols are defined
-- **Find references**: Locate all usages across the codebase
-- **Hover info**: Get type information and documentation
-- **Call hierarchy**: Trace incoming and outgoing calls
-- **Workspace symbols**: Search for symbols across the project
-- Works with any configured LSP server (TypeScript, Java, Python, etc.)
+- 整合 **Language Server Protocol**，提供精準的程式碼導覽
+- **跳到定義**：跳轉到符號的定義位置
+- **尋找參照**：找出整個程式碼庫中所有使用位置
+- **游標懸停資訊**：取得型別資訊與文件說明
+- **呼叫階層**：追蹤呼叫進出關係
+- **工作區符號搜尋**：在整個專案中搜尋符號
+- 可搭配任何已設定的 LSP server 使用（TypeScript、Java、Python 等）
 
 </v-clicks>
 
@@ -741,42 +741,42 @@ Key shortcuts: `Ctrl+B` (background), `Ctrl+X Ctrl+K` (kill agents), `Ctrl+X Ctr
 
 <v-clicks>
 
-- **Modify the system prompt** to set role, tone, and format — not what Claude knows
-- **Built-in styles**: **Default**, **Explanatory**, **Learning**
-- **Custom styles**: Create your own in `~/.claude/output-styles/` (user) or `.claude/output-styles/` (project)
-- **Use cases**:
-  - Onboarding new team members (Explanatory)
-  - Pair-programming and teaching (Learning — drops `TODO(human)` markers for you to fill in)
-  - Custom registers for code review, production work, etc.
-- **For project-specific guidance** (conventions, codebase facts), use `CLAUDE.md` instead
+- **修改系統提示詞**，設定角色、語氣、格式——而非改變 Claude 知道的知識
+- **內建樣式**：**Default**、**Explanatory**、**Learning**
+- **自訂樣式**：可在 `~/.claude/output-styles/`（使用者層級）或 `.claude/output-styles/`（專案層級）建立自己的樣式
+- **應用情境**：
+  - 讓新進團隊成員上手（Explanatory）
+  - 結對程式設計與教學（Learning——會插入 `TODO(human)` 標記讓你自己完成）
+  - 為程式碼審查、正式環境作業等情境訂製不同的表達方式
+- **若是專案專屬的規範**（慣例、程式碼庫事實），請改用 `CLAUDE.md`
 
 </v-clicks>
 
 ---
 
-# Using Built-in Output Styles
+# 使用內建 Output Styles
 
 <v-clicks>
 
-- **Default**: Standard software-engineering system prompt
-- **Explanatory**: Adds educational "Insights" between coding steps
-- **Learning**: Collaborative learn-by-doing — Claude inserts `TODO(human)` markers for you to implement
-- **Switch via `/config`** → select **Output style** from the menu
-- Or edit `outputStyle` directly in `.claude/settings.local.json`:
+- **Default**：標準的軟體工程系統提示詞
+- **Explanatory**：在寫程式的步驟之間加入教學性質的「Insights」
+- **Learning**：協作式邊做邊學——Claude 會插入 `TODO(human)` 標記讓你自己實作
+- **透過 `/config` 切換** → 從選單選擇 **Output style**
+- 或直接編輯 `.claude/settings.local.json` 裡的 `outputStyle`：
 
 ```json
 { "outputStyle": "Explanatory" }
 ```
 
-- **Changes take effect on the next session** (the system prompt is fixed at session start so prompt caching stays warm)
+- **變更會在下一個 session 生效**（系統提示詞在 session 開始時就固定,以維持 prompt caching 的效果）
 
 </v-clicks>
 
 ---
 
-# Creating Custom Output Styles
+# 建立自訂 Output Style
 
-Create `~/.claude/output-styles/production.md`:
+建立 `~/.claude/output-styles/production.md`：
 
 ```markdown
 ---
@@ -792,19 +792,19 @@ description: Concise output for experienced developers
 - Assume expert-level knowledge
 ```
 
-Then run `/config` → **Output style** and pick `Production`. Start a new session for the change to apply.
+接著執行 `/config` → **Output style**，選擇 `Production`。開啟新的 session 後變更才會套用。
 
 ---
 
-# Resuming Conversations
+# 恢復對話
 
 <v-clicks>
 
-- **`--continue`**: Automatically resume most recent conversation
-- **`--resume`**: Interactive picker showing conversation history with timestamps and message counts
-- **Full history restored**: Complete message context maintained (even hundreds of messages)
-- **Original settings preserved**: Model and configuration retained
-- **Stored locally**: Complete conversation database maintained on your machine
+- **`--continue`**：自動恢復最近一次的對話
+- **`--resume`**：互動式選單,顯示對話歷史記錄與時間戳記、訊息數量
+- **完整歷史還原**：完整訊息情境會被保留（即使有數百則訊息也一樣）
+- **保留原始設定**：模型與設定都會維持不變
+- **本機儲存**：完整的對話資料庫都存在你自己的機器上
 
 </v-clicks>
 
@@ -824,16 +824,16 @@ layout: image-right
 image: https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80
 ---
 
-# Working with Images
+# 處理圖片
 
 <v-clicks>
 
-- **Drag and drop** images into Claude Code window
-- **Copy/paste** with `Ctrl+V` (not `Cmd+V` even on a Mac!)
-- **Provide file path**: "Analyze this image: `/path/to/screenshot.png`"
-- Analyze UI designs, error screenshots, diagrams
-- Generate code from visual mockups
-- Debug visual issues and layouts
+- 把圖片**拖曳**到 Claude Code 視窗中
+- 用 `Ctrl+V` **複製貼上**（就算在 Mac 上也不是用 `Cmd+V`！）
+- **提供檔案路徑**：「分析這張圖片：`/path/to/screenshot.png`」
+- 分析 UI 設計稿、錯誤截圖、示意圖
+- 根據視覺化的設計稿產生程式碼
+- 除錯視覺相關問題與版面配置
 
 </v-clicks>
 
@@ -847,15 +847,15 @@ image: https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0
 
 ---
 
-# Jupyter & Data Science Support
+# Jupyter 與資料科學支援
 
 <v-clicks>
 
-- **Read .ipynb files** with full cell outputs
-- **Analyze notebooks**: Code, markdown, and visualizations
-- **Edit notebook cells**: Use NotebookEdit tool
-- **Data analysis workflows**: Process datasets and results
-- **Visualization understanding**: Interpret charts and graphs
+- **讀取 .ipynb 檔案**，含完整的 cell 輸出結果
+- **分析 notebook**：程式碼、markdown、視覺化圖表
+- **編輯 notebook cell**：使用 NotebookEdit 工具
+- **資料分析工作流程**：處理資料集與結果
+- **視覺化理解**：解讀圖表與圖形
 
 </v-clicks>
 
@@ -871,71 +871,71 @@ image: https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0
 backgroundSize: cover
 ---
 
-# Advanced Features
+# 進階功能
 
 <div class="mt-20">
   <h2 class="text-4xl font-bold text-white bg-black bg-opacity-60 px-6 py-3 rounded-lg">
-    Power User Capabilities
+    進階使用者能力
   </h2>
   <p class="text-xl text-white bg-black bg-opacity-60 px-4 py-2 rounded mt-4">
-    Complex features for sophisticated workflows
+    複雜工作流程所需的進階功能
   </p>
 </div>
 
 ---
 
-# The Decision Ladder
+# 決策階梯（The Decision Ladder）
 
 <v-clicks>
 
-Before you build anything, name what you're building:
+在動手建立任何東西之前,先想清楚你要建立的到底是什麼：
 
-| If... | You have a... | Lives at |
+| 如果... | 你需要的是... | 放在 |
 |-------|---------------|----------|
-| The work happens **once** | **Prompt** | the conversation |
-| Work repeats the same way each time | **Skill** | `.claude/skills/<name>/SKILL.md` |
-| A coherent suite needs to ship | **Plugin** | `<plugin>/.claude-plugin/plugin.json` |
-| The agent needs **live access** to a system | **MCP server** | `.mcp.json` (or inside a plugin) |
-| A step must be **deterministic** | **Hook** | `settings.json` (or plugin `hooks/`) |
+| 這件事**只做一次** | **提示詞（Prompt）** | 對話中 |
+| 每次都用同樣方式重複執行 | **Skill** | `.claude/skills/<name>/SKILL.md` |
+| 需要交付一整套完整功能組合 | **Plugin** | `<plugin>/.claude-plugin/plugin.json` |
+| 代理需要**即時存取**某個系統 | **MCP server** | `.mcp.json`（或包在 plugin 裡） |
+| 某個步驟必須**確定性執行** | **Hook** | `settings.json`（或 plugin 的 `hooks/`） |
 
-Most installable capabilities are **single skills**. Plugins typically bundle a coherent suite from one author — `document-skills` ships ~16 skills (xlsx, pdf, docx, pptx…); `autoresearch` ships ~10.
+大多數可安裝的能力都是**單一 skill**。Plugin 通常是同一作者打包的一整套完整功能——`document-skills` 內含約 16 個 skills（xlsx、pdf、docx、pptx…）；`autoresearch` 約有 10 個。
 
-📖 Full vocabulary in **`glossary.md`** at the repository root.
-
-</v-clicks>
-
----
-
-# Skills: Persistent Domain Expertise
-
-<v-clicks>
-
-- **Modular capabilities** that extend Claude's functionality beyond the base model
-- **Unified with slash commands** (v2.1): Skills and commands merged into one system
-- **Three-tier loading system** for efficiency:
-  - Metadata (always loaded): Name and description (~100 tokens)
-  - Instructions (triggered): Main SKILL.md with procedures
-  - Resources (on-demand): Scripts, templates, reference files
-- **Hot-reload**: Edit SKILL.md and changes take effect immediately
-- **Automatic activation** when contextually relevant
-- **Progressive disclosure**: Load only what's needed for each task
+📖 完整詞彙表請見 repository 根目錄的 **`glossary.md`**。
 
 </v-clicks>
 
 ---
 
-# Built-in Skills
+# Skills：持久化的領域專業知識
 
 <v-clicks>
 
-Anthropic provides four production-ready Agent Skills:
+- **模組化能力**，能擴充 Claude 基礎模型以外的功能
+- **與斜線指令整合**（v2.1）：Skills 與 commands 已合併為單一系統
+- **三層載入機制**，提升效率：
+  - Metadata（永遠載入）：名稱與描述（約 100 tokens）
+  - Instructions（觸發時載入）：SKILL.md 主體中的操作程序
+  - Resources（依需求載入）：腳本、範本、參考檔案
+- **熱重載**：編輯 SKILL.md 後,變更立即生效
+- 在情境相關時**自動啟用**
+- **漸進式揭露（Progressive disclosure）**：只載入每個任務所需的部分
 
-- **📊 Excel (xlsx)**: Build spreadsheets, generate reports with charts
-- **📄 Word (docx)**: Create and format professional documents
-- **📽️ PowerPoint (pptx)**: Create and edit presentations
-- **📑 PDF (pdf)**: Generate formatted PDF documents and reports
+</v-clicks>
 
-**Usage**: These skills activate automatically when you reference relevant file types or request document creation
+---
+
+# 內建 Skills
+
+<v-clicks>
+
+Anthropic 提供四個可直接上線使用的 Agent Skills：
+
+- **📊 Excel (xlsx)**：建立試算表、產生含圖表的報告
+- **📄 Word (docx)**：建立並格式化正式文件
+- **📽️ PowerPoint (pptx)**：建立並編輯簡報
+- **📑 PDF (pdf)**：產生格式化的 PDF 文件與報告
+
+**使用方式**：當你提到相關檔案類型或要求建立文件時,這些 skills 會自動啟用
 
 </v-clicks>
 
@@ -948,11 +948,11 @@ Anthropic provides four production-ready Agent Skills:
 
 ---
 
-# Creating Custom Skills
+# 建立自訂 Skills
 
 <v-clicks>
 
-### Skill Structure
+### Skill 結構
 ```
 ~/.claude/skills/my-skill/
 ├── SKILL.md          # Required: Instructions with YAML frontmatter
@@ -961,7 +961,7 @@ Anthropic provides four production-ready Agent Skills:
 └── reference/        # Optional: Documentation, schemas
 ```
 
-### Example SKILL.md
+### SKILL.md 範例
 ```markdown
 ---
 name: Java Spring Generator
@@ -980,46 +980,46 @@ When generating Spring Boot code:
 4. Generate corresponding test files with @SpringBootTest
 ```
 
-New frontmatter: `effort`, `context: fork`, `paths`, `shell`, `model`
+新增的 frontmatter 欄位：`effort`、`context: fork`、`paths`、`shell`、`model`
 
 </v-clicks>
 
 ---
 
-# Plugins: Team-Wide Extensibility
+# Plugins：團隊層級的擴充能力
 
 <v-clicks>
 
-- **Plugin system** (v2.0.12+) provides installable packages of commands, agents, hooks, and MCP servers
-- **Plugin marketplace**: Discover and share team workflows
-- **Repository-level config**: `extraKnownMarketplaces` for enterprise control
-- **Management commands**:
-  - `/plugin install <name>` - Install from marketplace
-  - `/plugin enable/disable <name>` - Control active plugins
-  - `/plugin marketplace` - Browse available plugins
-  - `/plugin list` - View installed plugins
+- **Plugin 系統**（v2.0.12+）提供可安裝的 commands、agents、hooks、MCP servers 打包套件
+- **Plugin marketplace**：探索並分享團隊工作流程
+- **Repository 層級設定**：企業可用 `extraKnownMarketplaces` 集中控管
+- **管理指令**：
+  - `/plugin install <name>` - 從 marketplace 安裝
+  - `/plugin enable/disable <name>` - 控制啟用/停用哪些 plugin
+  - `/plugin marketplace` - 瀏覽可用的 plugin
+  - `/plugin list` - 檢視已安裝的 plugin
 
 </v-clicks>
 
 ---
 
-# Plugin Use Cases
+# Plugin 使用情境
 
 <v-clicks>
 
-### Enterprise Workflows
-- Standardize code generation patterns across teams
-- Enforce security review processes
-- Automate compliance documentation
-- Integrate with internal tools and APIs
+### 企業工作流程
+- 統一團隊間的程式碼產生模式
+- 落實安全審查流程
+- 自動產生合規文件
+- 與內部工具及 API 整合
 
-### Team Collaboration
-- Share custom commands and agents
-- Distribute MCP server configurations
-- Maintain consistent development practices
-- Onboard new team members faster
+### 團隊協作
+- 分享自訂 commands 與 agents
+- 散布 MCP server 設定
+- 維持一致的開發實務
+- 加速新進團隊成員上手
 
-### Example
+### 範例
 ```bash
 # Install company's internal plugin
 /plugin install acme-corp-standards
@@ -1042,13 +1042,13 @@ image: https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0
 
 <v-clicks>
 
-- **`/effort low|medium|high|xhigh`** controls reasoning depth (picker labels: Faster ↔ Smarter)
-- **Low**: Fast responses for simple tasks
-- **Medium**: Balanced reasoning
-- **High**: Deep analysis for complex architecture (current Opus defaults here)
-- **xhigh**: Maximum depth for the hardest tasks
-- **Keywords still work**: "think", "think harder", "ultrathink"
-- Can set in skill frontmatter: `effort: high`
+- **`/effort low|medium|high|xhigh`** 控制推理深度（選單標籤為 Faster ↔ Smarter）
+- **Low**：簡單任務的快速回應
+- **Medium**：均衡的推理程度
+- **High**：複雜架構的深度分析（目前 Opus 預設就是這個等級）
+- **xhigh**：最困難任務所需的最大深度
+- **關鍵字仍然有效**：「think」、「think harder」、「ultrathink」
+- 可在 skill frontmatter 中設定：`effort: high`
 
 </v-clicks>
 
@@ -1065,43 +1065,43 @@ image: https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0
 
 <v-clicks>
 
-- Type **`/plan`** or cycle with `Shift+Tab` to activate
-- Claude presents implementation plan before writing code
-- Review strategy, approve, or modify approach
-- Perfect for complex, multi-file changes
-- **Uses the Plan subagent** behind the scenes
-- **`/ultraplan`**: Cloud-based planning for codebase-wide changes (see Surfaces section)
+- 輸入 **`/plan`** 或用 `Shift+Tab` 循環切換來啟用
+- Claude 會在寫程式碼之前先提出實作計畫
+- 你可以審閱策略、核准,或修改做法
+- 非常適合複雜、跨多檔案的變更
+- 背後其實是**使用 Plan subagent**
+- **`/ultraplan`**：針對橫跨整個程式碼庫的變更提供雲端規劃（見 Surfaces 那節）
 
 </v-clicks>
 
 ---
 
-# Subagents: Specialized Task Handlers
+# Subagents：專門任務處理器
 
 <v-clicks>
 
-- **Autonomous agents** that Claude launches for specialized tasks
-- **Dynamic selection**: Claude chooses appropriate subagent automatically
-- **Model selection**: Different subagents can use different models
-- **Built-in types**:
-  - **Plan**: Strategic task decomposition and planning
-  - **Explore**: Fast codebase exploration and search
-  - **General-purpose**: Full read/write access for complex work
-- **Custom agents**: Define in `.claude/agents/` as markdown with YAML frontmatter
-  - Specify: `model`, `tools`, `effort`, `hooks`, `permissionMode`
-- **Background execution**: `Ctrl+B` to background, `Ctrl+X Ctrl+K` to kill
-- **Worktree isolation**: `isolation: "worktree"` for safe parallel work
+- Claude 為特定任務啟動的**自主代理**
+- **動態選擇**：Claude 會自動挑選合適的 subagent
+- **模型選擇**：不同 subagent 可以用不同模型
+- **內建類型**：
+  - **Plan**：策略性任務拆解與規劃
+  - **Explore**：快速的程式碼庫探索與搜尋
+  - **General-purpose**：具完整讀寫權限,處理複雜工作
+- **自訂代理**：在 `.claude/agents/` 用含 YAML frontmatter 的 markdown 定義
+  - 可指定：`model`、`tools`、`effort`、`hooks`、`permissionMode`
+- **背景執行**：`Ctrl+B` 轉為背景執行、`Ctrl+X Ctrl+K` 終止
+- **Worktree 隔離**：`isolation: "worktree"` 可安全地平行作業
 
 </v-clicks>
 
 ---
 
-# When Claude Uses Subagents
+# Claude 何時會使用 Subagents
 
 <v-clicks>
 
-### Automatic Activation
-Claude launches subagents when tasks match specialized capabilities:
+### 自動啟用
+當任務符合特定能力時,Claude 會啟動對應的 subagent：
 
 ```bash
 # Triggers Explore subagent (read-only, fast search)
@@ -1116,21 +1116,21 @@ Claude launches subagents when tasks match specialized capabilities:
 "Create API documentation for all REST endpoints"
 ```
 
-**You don't manage this** - Claude handles subagent selection automatically for optimal results
+**這不需要你操心**——Claude 會自動處理 subagent 的選擇,以取得最佳結果
 
 </v-clicks>
 
 ---
 
-# Agent Teams (Research Preview)
+# Agent Teams（研究預覽版）
 
 <v-clicks>
 
-- **Multi-agent orchestration**: A lead agent coordinates multiple teammates
-- **Shared task list**: Tasks with dependencies, ownership, and status tracking
-- **Independent context**: Each teammate gets its own context window
-- **Inter-agent messaging**: Direct messages, broadcasts, and shutdown coordination
-- **Automatic work distribution**: Teammates self-claim tasks as they finish
+- **多代理協調**：由一個 lead agent 統籌多個隊員（teammate）
+- **共用任務清單**：任務有相依關係、擁有者、狀態追蹤
+- **獨立情境**：每個隊員都有自己的 context window
+- **代理間訊息傳遞**：直接訊息、廣播、以及結束協調
+- **自動工作分配**：隊員完成手上工作後會自行認領新任務
 
 </v-clicks>
 
@@ -1143,21 +1143,21 @@ export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 the service layer, another updates tests, a third updates docs"
 ```
 
-With the env var set, **every session already has one implicit team** — no
-`TeamCreate` step.
+設定該環境變數後,**每個 session 就已經內建一個隱含的 team**——不需要
+額外的 `TeamCreate` 步驟。
 
 ---
 
-# How Agent Teams Work
+# Agent Teams 如何運作
 
 <v-clicks>
 
-- **Lead agent** spawns teammates directly via the **Agent tool's `name` parameter** — the old `TeamCreate`/`TeamDelete` tools were removed
-- **Teammates** work independently, report back, claim new tasks
-- **Messaging**: continue a teammate with `SendMessage` (relayed messages don't carry user authority — a security guardrail)
-- **Idle state is normal**: Teammates go idle between turns, wake on message
-- **Hook events**: `TeammateIdle`, `TaskCompleted` for automation
-- **Best for**: Large refactors, multi-file features, parallel code + test work
+- **Lead agent** 直接透過 **Agent 工具的 `name` 參數**派生隊員——舊有的 `TeamCreate`/`TeamDelete` 工具已被移除
+- **隊員**各自獨立作業、回報結果、認領新任務
+- **訊息傳遞**：用 `SendMessage` 延續與某個隊員的對話（轉發的訊息不帶有使用者授權——這是一項安全防護機制）
+- **閒置狀態很正常**：隊員在回合之間會閒置,收到訊息才會被喚醒
+- **Hook 事件**：`TeammateIdle`、`TaskCompleted` 可用於自動化
+- **最適合用於**：大型重構、跨多檔案功能開發、程式碼與測試平行進行
 
 </v-clicks>
 
@@ -1170,87 +1170,87 @@ Lead Agent ──→ creates tasks ──→ assigns teammates
 
 ---
 
-# Dynamic Workflows
+# Dynamic Workflows（動態工作流程）
 
 <v-clicks>
 
-- **Orchestrate tens to hundreds of background agents** from a single request
-- **Deterministic control flow**: loops, conditionals, fan-out, and pipelines decide what runs — not model improvisation
-- **Opt-in**: include the keyword **`ultracode`** in your prompt, or just ask Claude to "use a workflow" (the keyword was renamed from `workflow` → `ultracode`)
-- **Runs in the background**: keeps each agent's tool output out of your main context; you're notified when it completes
-- **View runs**: `/workflows`
+- 一次請求就能**協調數十到數百個背景代理**
+- **確定性控制流程**：由迴圈、條件判斷、fan-out、pipeline 決定要執行什麼——而非模型即興發揮
+- **需自行選用**：在提示詞中加入關鍵字 **`ultracode`**，或直接請 Claude「使用 workflow」（此關鍵字已從 `workflow` 改名為 `ultracode`）
+- **在背景執行**：每個代理的工具輸出不會佔用你的主要 context；完成後會通知你
+- **檢視執行紀錄**：`/workflows`
 
 </v-clicks>
 
 <v-clicks>
 
-Built for work one context can't hold: exhaustive multi-dimension code review, a migration swept across many files, or N independent design attempts scored against each other.
+適合處理單一 context 裝不下的工作：全面性、多維度的程式碼審查、橫掃眾多檔案的遷移作業、或是拿 N 種各自獨立的設計方案互相比較評分。
 
 </v-clicks>
 
 ---
 
-# Agent Teams vs. Dynamic Workflows
+# Agent Teams 對比 Dynamic Workflows
 
 <v-clicks>
 
 | | **Agent Teams** | **Dynamic Workflows** |
 |---|---|---|
-| Coordination | Model-driven — a lead agent decides | Script-driven — deterministic control flow |
-| Best when | Work shape emerges as you go | You can describe the structure up front |
-| Scale | A handful of teammates | Tens to hundreds of agents |
-| Trigger | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` + ask | `ultracode` keyword / "use a workflow" |
+| 協調方式 | 模型驅動——由 lead agent 決定 | 腳本驅動——確定性控制流程 |
+| 最適合 | 工作型態邊做邊浮現 | 事前就能描述清楚結構 |
+| 規模 | 少數幾個隊員 | 數十到數百個代理 |
+| 觸發方式 | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` + 開口要求 | `ultracode` 關鍵字 / 「使用 workflow」 |
 
-- **Both** spend tokens at scale — reach for them on genuinely large, parallelizable work, not quick edits
-
-</v-clicks>
-
----
-
-# Background Agents
-
-<v-clicks>
-
-- **Run tasks while you keep working** — your prompt stays free
-- **`Ctrl+B`** to background a running agent
-- **`Ctrl+X Ctrl+K`** to kill all background agents
-- **`/batch` skill**: parallel changes across many files (uses worktrees under the hood)
-- **Subagents** can declare `isolation: "worktree"` in frontmatter for safe parallel writes
-- See the *Git Worktrees* slide later for the worktree mechanics
+- **兩者**在大規模時都很耗費 token——只在真正大型、可平行處理的工作上使用,不要用來做快速小修改
 
 </v-clicks>
 
 ---
 
-# Session Management
+# 背景代理
 
 <v-clicks>
 
-- **Named sessions**: `/rename my-feature` for easy identification later
-- **PR-linked sessions**: `claude --from-pr 123` resumes with PR context loaded
-- **Session branching**: `/branch` to fork a conversation when you want to try two paths
-- **Resume picker**: `claude --resume` shows up to 50 recent sessions with timestamps
-- **Continue last**: `claude --continue` jumps straight back into the most recent
-- **Auto-memory**: Claude records and recalls context across sessions
+- **你繼續工作的同時執行任務**——你的輸入不會被佔用
+- **`Ctrl+B`** 把執行中的代理轉為背景執行
+- **`Ctrl+X Ctrl+K`** 終止所有背景代理
+- **`/batch` skill**：跨多檔案的平行修改（底層使用 worktree）
+- **Subagent** 可在 frontmatter 中宣告 `isolation: "worktree"`，安全地平行寫入
+- Worktree 的運作機制請見後面的 *Git Worktrees* 那張投影片
 
 </v-clicks>
 
-(Cross-surface handoffs — `--remote`, `/teleport`, `/desktop`, Dispatch — are covered in the Surfaces section.)
-
 ---
 
-# Auto-Memory
+# Session 管理
 
 <v-clicks>
 
-- Claude **automatically records and recalls** memories as it works
-- Stored at `~/.claude/projects/<project>/memory/`
-- **`MEMORY.md`** index file loaded at session start (first 200 lines)
-- Topic files loaded on demand when relevant
-- **`/memory`** command to view and manage memories
-- Memory types: user preferences, feedback, project context, references
-- Subagents can maintain their own auto memory
-- Toggle with `autoMemoryEnabled` setting
+- **具名 session**：`/rename my-feature` 方便日後辨識
+- **與 PR 連結的 session**：`claude --from-pr 123` 會載入 PR 情境並恢復
+- **Session 分支**：想同時嘗試兩條路線時,用 `/branch` 分岔對話
+- **恢復選單**：`claude --resume` 顯示最近多達 50 個 session 及其時間戳記
+- **繼續上一個**：`claude --continue` 直接回到最近一次的 session
+- **自動記憶**：Claude 會跨 session 記錄並回想情境
+
+</v-clicks>
+
+（跨介面交接——`--remote`、`/teleport`、`/desktop`、Dispatch——已在 Surfaces 那節說明過。）
+
+---
+
+# 自動記憶（Auto-Memory）
+
+<v-clicks>
+
+- Claude 在工作過程中會**自動記錄並回想**記憶內容
+- 儲存於 `~/.claude/projects/<project>/memory/`
+- Session 開始時會載入 **`MEMORY.md`** 索引檔（前 200 行）
+- 相關的主題檔案會依需求載入
+- **`/memory`** 指令可檢視並管理記憶
+- 記憶類型：使用者偏好、回饋、專案情境、參考資料
+- Subagent 也能維護自己的自動記憶
+- 可用 `autoMemoryEnabled` 設定開關此功能
 
 </v-clicks>
 
@@ -1260,81 +1260,81 @@ Built for work one context can't hold: exhaustive multi-dimension code review, a
 
 <v-clicks>
 
-- **Eliminates permission prompts** via a background safety classifier
-- Classifier reviews each action and allows/blocks automatically
-- **Different from Auto-Accept** (`Shift+Tab`): Auto Mode is intelligent, not blanket
-- **Allows**: Local file ops, dependency installs, read-only HTTP, pushing to current branch
-- **Blocks**: Downloading + executing code, production deploys, force pushes, IAM changes
-- **Requirements**: Team / Enterprise / API plan, on a current Sonnet or Opus model
-- Enable: `--enable-auto-mode` or cycle with `Shift+Tab`
-- **Recommended over** `--dangerously-skip-permissions` for new workflows; the old flag still works for personal/Pro use
+- 透過背景安全分類器**消除權限提示**
+- 分類器會審查每個動作,自動允許或封鎖
+- **與 Auto-Accept 不同**（`Shift+Tab`）：Auto Mode 是智慧判斷,不是全部照單放行
+- **允許**：本機檔案操作、安裝相依套件、唯讀的 HTTP 請求、推送到目前分支
+- **封鎖**：下載並執行程式碼、正式環境部署、強制推送、IAM 變更
+- **需求**：Team / Enterprise / API 方案,且使用目前版本的 Sonnet 或 Opus 模型
+- 啟用方式：`--enable-auto-mode` 或用 `Shift+Tab` 循環切換
+- 對於新的工作流程,**建議優先使用這個**而非 `--dangerously-skip-permissions`；舊旗標在個人 / Pro 方案下仍可使用
 
 </v-clicks>
 
 ---
 
-# Scheduled Tasks: Three Tiers
+# 排程任務：三種層級
 
 <v-clicks>
 
 | | **`/loop`** | **Desktop** | **Cloud** |
 |---|---|---|---|
-| **Runs on** | Your machine | Your machine | Anthropic cloud |
-| **Requires open session** | Yes | No | No |
-| **Persistent** | No | Yes | Yes |
-| **Local file access** | Yes | Yes | No |
-| **Min interval** | 1 minute | 1 minute | 1 hour |
+| **執行位置** | 你的機器 | 你的機器 | Anthropic 雲端 |
+| **需要開啟中的 session** | 是 | 否 | 否 |
+| **常駐** | 否 | 是 | 是 |
+| **本機檔案存取** | 是 | 是 | 否 |
+| **最短間隔** | 1 分鐘 | 1 分鐘 | 1 小時 |
 
 </v-clicks>
 
 ---
 
-# Using Scheduled Tasks
+# 使用排程任務
 
 <v-clicks>
 
-- **`/loop`** — Session-scoped polling: `/loop 5m check if the deployment finished`
-- **Desktop** — Persistent local tasks that survive restarts
-- **Cloud** — Always-on via `/schedule` — runs even with your machine off
-- Cloud tasks clone the repo fresh each run (default branch)
+- **`/loop`** — 限定於 session 內的輪詢：`/loop 5m check if the deployment finished`
+- **Desktop** — 常駐的本機任務,重啟後仍會保留
+- **Cloud** — 透過 `/schedule` 永遠在線——即使機器關機也會執行
+- Cloud 任務每次執行都會重新 clone 一份 repo（預設分支）
 
 </v-clicks>
 
 ---
 
-# Channels (Research Preview)
+# Channels（研究預覽版）
 
 <v-clicks>
 
-- **Push events** from external sources into running Claude Code sessions
-- Supported: **Telegram**, **Discord**, **iMessage** (via plugins)
-- Two-way: Claude reads events and replies back
-- Use cases: chat bridge from phone, CI/monitoring webhooks
-- **`--channels`** flag to enable: `claude --channels plugin:telegram@claude-plugins-official`
-- Requires claude.ai login
-- Enterprise: admin must enable `channelsEnabled`
+- 把外部來源的事件**推送**到執行中的 Claude Code session
+- 目前支援：**Telegram**、**Discord**、**iMessage**（透過 plugin）
+- 雙向溝通：Claude 讀取事件並回覆
+- 應用情境：從手機建立聊天橋接、CI/監控 webhook
+- 用 **`--channels`** 旗標啟用：`claude --channels plugin:telegram@claude-plugins-official`
+- 需要登入 claude.ai
+- 企業版：需由管理者啟用 `channelsEnabled`
 
 </v-clicks>
 
 ---
 
-# Model Context Protocol (MCP)
+# Model Context Protocol（MCP）
 
 <v-clicks>
 
-- Standard protocol for AI-to-system connections
-- Tool integration (APIs, databases, services)
-- Context enhancement for better AI responses
-- Security controls and permissions
-- **MCP Tool Search** (default since v2.1): Lazy-loads tools on demand
-  - Reduces context usage by ~95% with many MCP tools
-  - Tools discovered automatically when needed
+- AI 與系統連接的標準協定
+- 工具整合（API、資料庫、服務）
+- 增強情境資訊,提升 AI 回應品質
+- 安全控管與權限機制
+- **MCP Tool Search**（v2.1 起預設啟用）：依需求延遲載入工具
+  - 在有大量 MCP 工具時,能減少約 95% 的情境用量
+  - 需要時會自動探索工具
 
 </v-clicks>
 
 ---
 
-# MCP Configuration
+# MCP 設定
 
 <v-clicks>
 
@@ -1349,35 +1349,35 @@ claude mcp add --transport http context7 https://mcp.context7.com/mcp
 claude mcp add context7 -- npx -y @upstash/context7-mcp
 ```
 
-- **Project config**: `.mcp.json` in project root
-- **Management**: `claude mcp list`, `/mcp enable|disable`
+- **專案設定**：專案根目錄下的 `.mcp.json`
+- **管理方式**：`claude mcp list`、`/mcp enable|disable`
 
 </v-clicks>
 
 ---
 
-# MCP Server Examples
+# MCP Server 範例
 
 <v-clicks>
 
-- **GitHub MCP** - Repository operations, issues, PRs
-- **Context7** - Downloads latest API docs and examples for modern code
-- **Docker MCP Toolkit** - Container management and operations
-- **Playwright MCP** - UI test generation and browser automation
-- **Heroku MCP** - Deployment and app management
+- **GitHub MCP** - Repository 操作、issues、PR
+- **Context7** - 下載最新 API 文件與範例,供現代化程式碼使用
+- **Docker MCP Toolkit** - 容器管理與操作
+- **Playwright MCP** - UI 測試產生與瀏覽器自動化
+- **Heroku MCP** - 部署與應用程式管理
 
 </v-clicks>
 
 ---
 
-# Setting Up MCP Servers
+# 設定 MCP Server
 
 <v-clicks>
 
-- Interactive setup: `claude mcp`
-- Local servers: Full configuration control
-- Remote servers: OAuth authentication, zero maintenance
-- Docker MCP Toolkit: `docker mcp gateway run`
+- 互動式設定：`claude mcp`
+- 本機 server：可完整控制設定
+- 遠端 server：OAuth 驗證,零維護
+- Docker MCP Toolkit：`docker mcp gateway run`
 
 </v-clicks>
 
@@ -1401,11 +1401,11 @@ claude mcp add docker-mcp docker mcp gateway run
 
 <v-clicks>
 
-- **Available SDKs**: TypeScript, Python, Command Line
-- **Build AI-powered coding assistants** into your workflows
-- **Multi-turn conversations** and session management
-- **Custom system prompts** and flexible I/O formats
-- **MCP integration** for extended capabilities
+- **可用 SDK**：TypeScript、Python、命令列
+- **把 AI 驅動的寫程式助理**建置進你的工作流程
+- **多輪對話**與 session 管理
+- **自訂系統提示詞**與彈性的輸入/輸出格式
+- **MCP 整合**以擴充能力
 
 </v-clicks>
 
@@ -1429,11 +1429,11 @@ for await (const message of query({
 
 ---
 
-# SDK in Three Patterns
+# SDK 的三種使用模式
 
 <v-clicks>
 
-### Python — async iteration with context files
+### Python — 用 context files 做非同步迭代
 ```python
 from claude_code import query
 
@@ -1442,13 +1442,13 @@ async for msg in query("Refactor this module",
     print(msg.content)
 ```
 
-### CI/CD — JSON output for parsing
+### CI/CD — 輸出 JSON 供程式解析
 ```yaml
 - name: AI Code Review
   run: claude -p "Review PR changes" --output-format json > review.json
 ```
 
-### Git hooks — restricted tools, fail fast
+### Git hooks — 限制工具、快速失敗
 ```bash
 # .git/hooks/pre-commit
 claude -p "Check for security issues" --allowed-tools read,grep
@@ -1456,38 +1456,38 @@ claude -p "Check for security issues" --allowed-tools read,grep
 
 </v-clicks>
 
-Same SDK, three deployment shapes: interactive script, CI step, git hook.
+同一套 SDK,三種部署形態：互動式腳本、CI 步驟、git hook。
 
 ---
 
-# VS Code Extension
+# VS Code 擴充套件
 
 <v-clicks>
 
-- **Native IDE integration** bringing Claude Code into your editor
-- **In-editor experience**: Work with Claude without leaving VS Code
-- **Context-aware**: Accesses your workspace files and settings
-- **All Claude Code features**: Skills, MCP, custom commands available
-- **Installation**: Search "Claude Code" in VS Code Extensions marketplace
+- **原生 IDE 整合**，把 Claude Code 帶進你的編輯器
+- **編輯器內操作體驗**：不必離開 VS Code 就能與 Claude 協作
+- **情境感知**：能存取你的工作區檔案與設定
+- **完整 Claude Code 功能**：Skills、MCP、自訂指令都可用
+- **安裝方式**：在 VS Code Extensions marketplace 搜尋「Claude Code」
 
 </v-clicks>
 
 ---
 
-# VS Code Extension Features
+# VS Code 擴充套件功能
 
 <v-clicks>
 
-### Integrated Workflow
-- Reference files with `@` syntax directly in VS Code
-- View diffs and approve changes inline
-- **Session management** with AI-generated titles, rename, fork
-- **Plan view panel** with full markdown and commenting
-- **MCP server management** via `/mcp` in extension
-- **Compaction display** as collapsible card
+### 整合式工作流程
+- 直接在 VS Code 中用 `@` 語法引用檔案
+- 檢視差異並就地核准變更
+- **Session 管理**：AI 產生標題、重新命名、分岔
+- **Plan 檢視面板**：完整 markdown 顯示與留言功能
+- 在擴充套件中透過 `/mcp` **管理 MCP server**
+- **壓縮情境顯示**：以可摺疊卡片呈現
 
-### Also Available
-- **JetBrains Plugin**: IntelliJ, PyCharm, WebStorm — same core features
+### 也支援
+- **JetBrains 外掛**：IntelliJ、PyCharm、WebStorm——核心功能相同
 
 </v-clicks>
 
@@ -1497,29 +1497,29 @@ image: https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0
 backgroundSize: cover
 ---
 
-# Management & Control
+# 管理與控制
 
 <div class="mt-20">
   <h2 class="text-4xl font-bold text-white bg-black bg-opacity-70 px-6 py-3 rounded-lg">
-    Monitor and Control
+    監控與控制
   </h2>
   <p class="text-xl text-white bg-black bg-opacity-70 px-4 py-2 rounded mt-4">
-    Cost, context, and permission management
+    成本、情境、權限管理
   </p>
 </div>
 
 ---
 
-# Cost Monitoring
+# 成本監控
 
 <v-clicks>
 
-- Use `/cost` command to check usage
-- Shows current usage and limits
-- Pro Plan: Displays prompt count vs limit
-- Max Plans: Shows monthly usage summary
-- Limits reset every 5 hours
-- Plan ahead for intensive work sessions
+- 用 `/cost` 指令檢查用量
+- 顯示目前用量與額度限制
+- Pro 方案：顯示提示詞次數對比限額
+- Max 方案：顯示每月用量摘要
+- 額度每 5 小時重置一次
+- 密集工作階段前先預先規劃
 
 </v-clicks>
 
@@ -1540,15 +1540,15 @@ backgroundSize: cover
 
 ---
 
-# Context Management
+# 情境管理
 
 <v-clicks>
 
-- **`/compact`** compresses conversation history while preserving essentials
-- **Auto-compaction** triggers near the context limit; you'll see a warning first
-- **Manual is better** when you know a logical chunk is done — pick the seam
-- **Long sessions** stay coherent over hundreds of messages with periodic compacts
-- **`/context`** shows what's currently consuming the window
+- **`/compact`** 會壓縮對話歷史,同時保留重點內容
+- **自動壓縮**會在接近情境上限時觸發；觸發前你會先看到警告
+- 當你知道某個邏輯段落已經完成時,**手動壓縮更好**——自己挑選斷點
+- 定期壓縮能讓**長時間 session** 在數百則訊息後仍維持連貫
+- **`/context`** 顯示目前是什麼在佔用情境視窗
 
 </v-clicks>
 
@@ -1562,15 +1562,15 @@ to preserve conversation history and continue working.
 
 ---
 
-# Configuring Permissions
+# 設定權限
 
 <v-clicks>
 
-- **Fine-grained control** over Claude Code's capabilities
-- **Use `/permissions` UI** to manage tool permissions
-- **Allow/Deny rules** for specific tools and actions
-- **Enterprise policies** for organization-wide control
-- **Permission precedence**: Enterprise → CLI → Project → User
+- 對 Claude Code 的能力進行**細緻控管**
+- **用 `/permissions` 介面**管理工具權限
+- 針對特定工具與動作設定**允許/拒絕規則**
+- **企業政策**可做組織層級的統一控管
+- **權限優先順序**：Enterprise → CLI → Project → User
 
 </v-clicks>
 
@@ -1586,17 +1586,17 @@ Read(src/*)             # Allow reading source files
 
 ---
 
-# Permission Modes
+# 權限模式
 
 <v-clicks>
 
-### Six modes (cycle with `Shift+Tab`)
-- **Default**: Prompts for each action
-- **Accept Edits**: Auto-approves file edits
-- **Plan**: Read-only exploration, no edits
-- **Auto**: Safety classifier decides (Team/Enterprise/API)
-- **Don't Ask**: Only pre-approved tools run (CI/CD)
-- **Bypass Permissions**: No prompts at all
+### 六種模式（用 `Shift+Tab` 循環切換）
+- **Default**：每個動作都會詢問
+- **Accept Edits**：自動核准檔案編輯
+- **Plan**：唯讀探索,不做任何編輯
+- **Auto**：由安全分類器決定（Team/Enterprise/API）
+- **Don't Ask**：只執行事先核准的工具（適合 CI/CD）
+- **Bypass Permissions**：完全不詢問
 
 </v-clicks>
 
@@ -1614,29 +1614,29 @@ image: https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0
 backgroundSize: cover
 ---
 
-# Team & Best Practices
+# 團隊協作與最佳實務
 
 <div class="text-center mt-20">
   <h2 class="text-4xl font-bold text-white bg-black bg-opacity-60 px-6 py-3 rounded-lg">
-    Collaborate Effectively
+    有效協作
   </h2>
   <p class="text-xl text-white bg-black bg-opacity-60 px-4 py-2 rounded mt-4">
-    Team workflows and professional practices
+    團隊工作流程與專業實務
   </p>
 </div>
 
 ---
 
-# Git Worktrees for Parallel Sessions
+# 用 Git Worktree 做平行 Session
 
 <v-clicks>
 
-- **Built-in worktree support**: `claude -w` or `claude --worktree`
-  - Automatically creates isolated worktree + new branch
-  - Prompts to keep or remove on session exit
-- **Manual worktrees** also work for full control
-- Share git history while isolating working files
-- Perfect for multi-feature development
+- **內建 worktree 支援**：`claude -w` 或 `claude --worktree`
+  - 自動建立隔離的 worktree + 新分支
+  - Session 結束時會詢問要保留還是移除
+- **手動建立 worktree** 也可以,能完整掌控細節
+- 共用 git 歷史,同時隔離工作中的檔案
+- 非常適合多功能並行開發
 
 </v-clicks>
 
@@ -1656,31 +1656,31 @@ git worktree remove ../project-feature-a
 
 ---
 
-# Effective Prompting & Best Practices
+# 有效下提示詞與最佳實務
 
 <div class="grid grid-cols-2 gap-8">
 <div>
 
-### Effective Prompting
+### 有效下提示詞
 <v-clicks>
 
-- **Be specific** about what you want to achieve
-- **Provide context** about your goals and constraints
-- **Use iterative refinement** for complex tasks
-- **Include examples** when possible to show desired patterns
+- **具體說明**你想達成的目標
+- **提供情境資訊**，說明你的目標與限制
+- 複雜任務要**迭代式修正**
+- 盡量**附上範例**,展示你想要的模式
 
 </v-clicks>
 
 </div>
 <div>
 
-### Best Practices
+### 最佳實務
 <v-clicks>
 
-- **Create a git branch first** for any significant changes
-- **Commit checkpoints regularly** during development
-- **Review all AI-generated code** before accepting
-- **Test generated code** thoroughly
+- 任何重大變更**先建立 git 分支**
+- 開發過程中**定期建立 commit 檢查點**
+- 接受前**審閱所有 AI 產生的程式碼**
+- **徹底測試**產生的程式碼
 
 </v-clicks>
 
@@ -1689,23 +1689,23 @@ git worktree remove ../project-feature-a
 
 ---
 
-# Troubleshooting & Configuration
+# 疑難排解與設定
 
 <v-clicks>
 
-### System Health Check
+### 系統健康檢查
 ```bash
 claude /doctor  # Diagnose installation issues
 ```
 
-### Global Configuration
+### 全域設定
 ```bash
 claude config set -g model claude-sonnet-4-6
 claude config set -g verbose true
 claude config set -g max_conversation_turns 10
 ```
 
-### Check Current Settings
+### 檢查目前設定
 ```bash
 claude config list  # View all settings
 echo $ANTHROPIC_API_KEY  # Verify API key
@@ -1715,13 +1715,13 @@ echo $ANTHROPIC_API_KEY  # Verify API key
 
 ---
 
-# Common Issues: Installation
+# 常見問題：安裝
 
 <v-clicks>
 
-- **Command not found** → Check PATH: `which claude` (native) or `npm list -g @anthropic-ai/claude-code` (npm install)
-- **Permission denied** → Re-run the native installer; for npm, fix prefix or use sudo
-- **Windows users** → Use WinGet or run inside WSL 2 (note: `/sandbox` requires WSL 2, not native Windows or WSL 1)
+- **找不到指令** → 檢查 PATH：`which claude`（原生安裝）或 `npm list -g @anthropic-ai/claude-code`（npm 安裝）
+- **權限被拒** → 重新執行原生安裝程式；若是 npm 安裝,調整 prefix 或改用 sudo
+- **Windows 使用者** → 使用 WinGet 或在 WSL 2 中執行（注意：`/sandbox` 需要 WSL 2,原生 Windows 或 WSL 1 不支援）
 
 </v-clicks>
 
@@ -1736,13 +1736,13 @@ npm install -g @anthropic-ai/claude-code
 
 ---
 
-# Common Issues: Runtime
+# 常見問題：執行階段
 
 <v-clicks>
 
-- **API key not found** → Set `ANTHROPIC_API_KEY` environment variable
-- **Rate limits** → Use `/cost` to monitor usage
-- **Context too large** → Use `/compact` to reduce conversation size
+- **找不到 API key** → 設定 `ANTHROPIC_API_KEY` 環境變數
+- **達到速率限制** → 用 `/cost` 監控用量
+- **情境過大** → 用 `/compact` 縮減對話大小
 
 </v-clicks>
 
@@ -1753,63 +1753,63 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 ---
 
-# Development Process
+# 開發流程
 
 <v-clicks>
 
-- Start with clean git state
-- Generate tests if none exist
-- Commit checkpoints regularly
-- Use Claude for git workflows (commits, issues, merges)
-- Use git worktrees for parallel sessions on different branches
-- Review changes before accepting
-- Test generated code thoroughly
+- 從乾淨的 git 狀態開始
+- 若沒有測試就先產生測試
+- 定期建立 commit 檢查點
+- 用 Claude 處理 git 工作流程（commit、issue、合併）
+- 用 git worktree 在不同分支上做平行 session
+- 接受前先審閱變更
+- 徹底測試產生的程式碼
 
 </v-clicks>
 
 ---
 
-# Command Reference: Workflow
+# 指令參考：工作流程
 
 <v-clicks>
 
-| Command | Description |
+| 指令 | 說明 |
 |---------|-------------|
-| `/effort low\|medium\|high\|xhigh` | Set reasoning depth |
-| `/plan` | Enter Plan Mode from prompt |
-| `/ultraplan` | Cloud-based planning session |
-| `/workflows` | View dynamic-workflow runs (trigger with `ultracode`) |
-| `/batch` | Parallel changes across codebase |
-| `/loop 5m prompt` | Recurring prompt execution |
-| `/memory` | View and manage auto-memory |
+| `/effort low\|medium\|high\|xhigh` | 設定推理深度 |
+| `/plan` | 從提示詞進入 Plan Mode |
+| `/ultraplan` | 雲端規劃 session |
+| `/workflows` | 檢視 dynamic-workflow 執行紀錄（用 `ultracode` 觸發） |
+| `/batch` | 跨程式碼庫的平行修改 |
+| `/loop 5m prompt` | 重複執行的提示詞 |
+| `/memory` | 檢視並管理自動記憶 |
 
 </v-clicks>
 
 ---
 
-# Command Reference: Utilities
+# 指令參考：工具類
 
 <v-clicks>
 
-| Command | Description |
+| 指令 | 說明 |
 |---------|-------------|
-| `/branch` | Branch the conversation (was `/fork`) |
-| `/copy N` | Copy Nth-latest response to clipboard |
-| `/context` | Get context optimization suggestions |
-| `/color` | Set prompt-bar color for session |
-| `/powerup` | Interactive feature lessons |
+| `/branch` | 分岔對話（前身為 `/fork`） |
+| `/copy N` | 複製倒數第 N 則回應到剪貼簿 |
+| `/context` | 取得情境最佳化建議 |
+| `/color` | 設定本次 session 的提示列顏色 |
+| `/powerup` | 互動式功能教學 |
 
-**Removed**: `/tag`, `/vim` (use `/config`).
+**已移除**：`/tag`、`/vim`（改用 `/config`）。
 
 </v-clicks>
 
 ---
 
-# Quick Access
+# 快速連結
 
 <div class="grid grid-cols-2 gap-8 mt-8 place-items-center">
   <div class="flex flex-col items-center">
-    <h3>Claude Code Docs</h3>
+    <h3>Claude Code 文件</h3>
     <QRCode
       :width="200"
       :height="200"
@@ -1821,7 +1821,7 @@ curl -fsSL https://claude.ai/install.sh | bash
     <p class="text-sm mt-2">docs.anthropic.com/claude-code</p>
   </div>
   <div class="flex flex-col items-center">
-    <h3>Course Repository</h3>
+    <h3>課程 Repository</h3>
     <QRCode
       :width="200"
       :height="200"
@@ -1836,22 +1836,22 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 ---
 
-# Important Links
+# 重要連結
 
 <div class="mt-8 space-y-6 text-xl">
 
 <v-clicks>
 
-### 📚 Claude Code Documentation
+### 📚 Claude Code 文件
 `https://docs.anthropic.com/en/docs/claude-code`
 
-### 🐙 Official GitHub Repository  
+### 🐙 官方 GitHub Repository
 `https://github.com/anthropics/claude-code`
 
-### 💻 Course Source Code & Exercises
+### 💻 課程原始碼與練習題
 `https://github.com/kousen/claude-code-training`
 
-### 🆘 Support & Issues
+### 🆘 支援與問題回報
 `https://github.com/anthropics/claude-code/issues`
 
 </v-clicks>
@@ -1860,18 +1860,18 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 ---
 
-# Thank You!
+# 謝謝大家！
 
 <div class="text-center">
 
-## Questions?
+## 有問題嗎？
 
 <div class="pt-12">
   <span class="text-6xl"><carbon:logo-github /></span>
 </div>
 
 **Kenneth Kousen**  
-*Author, Speaker, Java & AI Expert*
+*作家、講者、Java 與 AI 專家*
 
 [kousenit.com](https://kousenit.com) | [@kenkousen](https://twitter.com/kenkousen)
 
