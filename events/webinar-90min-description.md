@@ -1,344 +1,344 @@
-# 90-Minute Webinar: Claude Code - AI-Powered Development in Action
+# 90 分鐘網路研討會:Claude Code——AI 驅動開發實戰
 
-## Webinar Title Options
+## 研討會標題選項
 
-**Option 1 (Feature-focused):**
-"Agentic Coding with Claude Code: Transform Your Development Workflow with AI"
+**選項 1(功能導向):**
+「Agentic Coding with Claude Code: Transform Your Development Workflow with AI」
 
-**Option 2 (Outcome-focused):**
-"From Prompt to Production: Building Applications with Claude Code"
+**選項 2(成果導向):**
+「From Prompt to Production: Building Applications with Claude Code」
 
-**Option 3 (Practical):**
-"Claude Code in Action: Live Demos of AI-Assisted Development"
+**選項 3(實務導向):**
+「Claude Code in Action: Live Demos of AI-Assisted Development」
 
-**Recommended:** Option 1 or 3
-
----
-
-## Webinar Description
-
-**Duration:** 90 minutes (75 minutes presentation + 15 minutes Q&A)
-
-**Level:** Beginner to Intermediate
-
-**Format:** Live demonstration webinar with Q&A
-
-### Description (Short Version - 100 words)
-
-Discover how Claude Code transforms software development with AI-powered assistance. In this 90-minute live demonstration, you'll see how to use natural language commands to explore codebases, generate tests, refactor legacy code, and automate workflows. Learn about the latest features including Skills for persistent expertise, Plugins for team standardization, and Hooks for workflow automation. Watch real-world demos spanning Python, JavaScript, and Java projects—from analyzing unfamiliar code to creating complete features. Whether you're evaluating AI tools for your team or looking to accelerate your own development, this session provides a practical introduction to AI-assisted coding.
-
-### Description (Long Version - 250 words)
-
-Ready to see AI-assisted development in action? Join this 90-minute live demonstration of Claude Code, Anthropic's powerful command-line tool that's transforming how developers write, understand, and maintain software.
-
-Through real-world demonstrations using Python, JavaScript, and Java projects, you'll discover how natural language commands can accelerate your entire development workflow. Watch as Claude Code explores unfamiliar codebases, explains complex architectures, generates comprehensive test suites, creates professional documentation, and refactors legacy code—all through conversational interaction.
-
-This session showcases both foundational features and cutting-edge capabilities. See how the new Skills system provides persistent domain expertise that activates automatically when relevant. Learn how enterprise teams use Plugins to standardize development practices across organizations. Discover how Hooks automate validation and security checks, and understand how Subagents specialize automatically for different task types.
-
-You'll see live demonstrations of:
-- Exploring and understanding complex codebases instantly
-- Generating tests and documentation with natural language
-- Refactoring legacy code safely with AI assistance
-- Automating workflows with hooks and custom commands
-- Creating team-wide standards with Skills and Plugins
-- Integrating Claude Code with Git and existing development tools
-
-Whether you're a developer looking to boost productivity, a tech lead evaluating AI tools for your team, or simply curious about AI-assisted development, this webinar provides a comprehensive, practical introduction to what's possible with Claude Code.
-
-No prior AI coding experience required—just bring your curiosity!
+**建議選用:** 選項 1 或 3
 
 ---
 
-## Learning Objectives
+## 研討會說明
 
-By the end of this 90-minute webinar, attendees will be able to:
+**時長:** 90 分鐘(75 分鐘簡報 + 15 分鐘問答)
 
-1. **Understand Claude Code's capabilities** for code generation, exploration, testing, and documentation
-2. **Recognize use cases** where AI-assisted development provides the most value
-3. **Identify key features** that differentiate Claude Code: Skills, Plugins, Hooks, and Subagents
-4. **Evaluate** whether Claude Code fits their development workflow and team needs
-5. **Know next steps** for getting started with Claude Code in their own projects
+**程度:** 初階到中階
 
----
+**形式:** 現場示範網路研討會,搭配問答
 
-## Webinar Outline (90 Minutes)
+### 說明(短版——約 100 字)
 
-### Introduction (10 minutes)
-**Goal:** Set context and expectations
+了解 Claude Code 如何用 AI 輔助徹底改變軟體開發方式。在這場 90 分鐘的現場示範中,你會看到如何用自然語言指令探索程式碼庫、產生測試、重構舊有程式碼,以及自動化工作流程。認識最新功能,包括提供持久領域知識的 Skills、實現團隊標準化的 Plugins,以及用於工作流程自動化的 Hooks。觀看橫跨 Python、JavaScript、Java 專案的真實示範——從分析陌生程式碼到打造完整功能。不論你是在為團隊評估 AI 工具,還是想加速自己的開發流程,這場研討會都能提供一個實用的 AI 輔助開發入門。
 
-- What is AI-assisted development?
-- Claude Code overview and positioning
-- What you'll see in this webinar
-- Demo environment setup explanation
+### 說明(長版——約 250 字)
 
-### Part 1: Core Capabilities - Live Demos (25 minutes)
-**Goal:** Show immediate value with foundational features
+準備好親眼見證 AI 輔助開發了嗎?歡迎加入這場 90 分鐘的 Claude Code 現場示範——Anthropic 這款強大的命令列工具,正在改變開發者撰寫、理解、維護軟體的方式。
 
-**Demo 1: Code Exploration (8 minutes)**
-- "What does this codebase do?" - Architecture analysis
-- Finding files and understanding dependencies
-- Navigating unfamiliar frameworks (Grails/Groovy example)
+透過 Python、JavaScript、Java 專案的真實示範,你將看到自然語言指令如何加速你整個開發流程。看 Claude Code 探索陌生的程式碼庫、解說複雜的架構、產生完整的測試套件、建立專業文件,並重構舊有程式碼——全部都透過對話式互動完成。
 
-**Demo 2: Test Generation (8 minutes)**
-- "Write tests for this API" - Automated test creation
-- Unit tests, edge cases, mock setup
-- Running and verifying generated tests
+這場研討會同時展示基礎功能與最前沿的能力。看看全新的 Skills 系統,如何在相關情境下自動啟用、提供持久保存的領域知識。了解企業團隊如何用 Plugins 在組織內標準化開發實踐。認識 Hooks 如何自動化驗證與安全性檢查,以及 Subagents 如何針對不同任務類型自動專門化。
 
-**Demo 3: Documentation Creation (5 minutes)**
-- "Create a README for this project"
-- API documentation generation
-- Inline code comments
+你將看到以下的現場示範:
+- 瞬間探索、理解複雜的程式碼庫
+- 用自然語言產生測試與文件
+- 在 AI 輔助下安全地重構舊有程式碼
+- 用 hooks 與自訂指令自動化工作流程
+- 用 Skills 與 Plugins 建立全團隊標準
+- 把 Claude Code 整合進 Git 與既有開發工具
 
-**Demo 4: Git Integration (4 minutes)**
-- Branch creation and switching
-- Commit message generation
-- Pull request creation
+不論你是想提升生產力的開發者、正在為團隊評估 AI 工具的技術主管,或只是單純好奇 AI 輔助開發是什麼,這場研討會都能提供一個完整、實用的 Claude Code 入門介紹。
 
-**Key Takeaway:** Claude Code handles repetitive tasks, letting you focus on problem-solving
+不需要任何 AI 程式設計經驗——只要帶著好奇心來就好!
 
 ---
 
-### Part 2: What Makes Claude Code Different (30 minutes)
-**Goal:** Showcase unique, advanced features
+## 學習目標
 
-**Demo 5: Skills - Persistent Expertise (10 minutes)**
-- Show built-in skill (create spreadsheet report)
-- Demonstrate custom skill activation (Spring Boot standards)
-- Explain three-tier loading and when to use Skills
-- **Value prop:** Domain knowledge that persists across conversations
+這場 90 分鐘的研討會結束後,參加者將能夠:
 
-**Demo 6: Plugins - Team Standardization (8 minutes)**
-- Show plugin structure and marketplace concept
-- Explain enterprise use case (50 developers, consistent standards)
-- Demonstrate bundled capabilities (commands + skills + hooks)
-- **Value prop:** Team-wide workflow automation
-
-**Demo 7: Hooks - Quality Gates (7 minutes)**
-- Live demo: Security validator hook blocking hardcoded secrets
-- Show auto-formatting hook improving code quality
-- Explain SessionEnd hooks for summaries
-- **Value prop:** Automated validation and workflow safety
-
-**Demo 8: Subagents & Plan Mode (5 minutes)**
-- Activate Plan Mode (Shift+Tab+Tab)
-- Show Plan subagent creating strategy
-- Explain other subagents (Explore, Testing, Documentation)
-- **Value prop:** Intelligent task specialization
-
-**Key Takeaway:** These features enable enterprise-grade AI-assisted development
+1. **理解 Claude Code 的能力**,包括程式碼產生、探索、測試與文件撰寫
+2. **辨識**哪些使用情境最能發揮 AI 輔助開發的價值
+3. **認識關鍵功能**,了解 Claude Code 與眾不同之處:Skills、Plugins、Hooks,以及 Subagents
+4. **評估** Claude Code 是否適合自己的開發流程與團隊需求
+5. **知道下一步**如何在自己的專案中開始使用 Claude Code
 
 ---
 
-### Part 3: Advanced Features Overview (10 minutes)
-**Goal:** Show breadth of capabilities without deep dives
+## 研討會大綱(90 分鐘)
 
-**Quick Demonstrations:**
-- **Output Styles:** Switching between explanatory and production modes (3 min)
-- **Extended Thinking:** "Think harder" for complex architectural decisions (3 min)
-- **MCP Integration:** External tool/API connections (2 min)
-- **VS Code Extension:** IDE integration option (2 min)
+### 開場(10 分鐘)
+**目標:** 建立情境與期待
 
-**Key Takeaway:** Claude Code adapts to many workflows and contexts
+- 什麼是 AI 輔助開發?
+- Claude Code 總覽與定位
+- 這場研討會你會看到什麼
+- 示範環境設定說明
 
----
+### 第一部分:核心能力——現場示範(25 分鐘)
+**目標:** 用基礎功能展現立即可見的價值
 
-### Part 4: Real-World Workflow (10 minutes)
-**Goal:** Show it all working together
+**示範 1:程式碼探索(8 分鐘)**
+- 「這個程式碼庫是做什麼的?」——架構分析
+- 尋找檔案、理解相依關係
+- 在陌生框架中導覽(以 Grails/Groovy 為例)
 
-**Complete Feature Development Demo:**
-- Start with Plan Mode: "Add OAuth authentication to this API"
-- Watch Skills activate (Spring Boot standards)
-- See Hooks validate (security checks)
-- Generate tests automatically
-- Create documentation
-- Commit with meaningful message
+**示範 2:產生測試(8 分鐘)**
+- 「幫這個 API 寫測試」——自動化測試建立
+- 單元測試、邊界情況、mock 設定
+- 執行並驗證產生出來的測試
 
-**Narration points:**
-- Multiple features working seamlessly
-- Natural language orchestration
-- Professional development practices
-- Team collaboration benefits
+**示範 3:建立文件(5 分鐘)**
+- 「幫這個專案建立 README」
+- 產生 API 文件
+- 行內程式碼註解
 
-**Key Takeaway:** This is how modern development teams work with AI
+**示範 4:Git 整合(4 分鐘)**
+- 建立與切換分支
+- 產生 commit 訊息
+- 建立 pull request
 
----
-
-### Getting Started & Resources (5 minutes)
-**Goal:** Clear next steps for attendees
-
-- Installation and setup (quick overview)
-- Pricing plans (Pro vs Max)
-- Learning resources:
-  - Official documentation
-  - GitHub repository with examples
-  - 5-hour deep-dive course (plug for full course)
-- Community and support
+**重點回顧:** Claude Code 處理重複性工作,讓你能專注在解決問題上
 
 ---
 
-### Q&A (15 minutes)
-**Goal:** Address specific audience questions
+### 第二部分:Claude Code 的獨特之處(30 分鐘)
+**目標:** 展示獨特的進階功能
 
-**Anticipated questions to prep:**
-- "How does this compare to GitHub Copilot?"
-- "What about security and code ownership?"
-- "Can it work with our proprietary codebase?"
-- "Does it work offline?"
-- "What's the learning curve?"
-- "How much does it cost in practice?"
-- "What about errors in generated code?"
+**示範 5:Skills——持久保存的專業知識(10 分鐘)**
+- 展示內建 skill(建立試算表報表)
+- 示範自訂 skill 的啟用(Spring Boot 標準)
+- 說明三層式載入架構,以及何時該用 Skills
+- **價值主張:** 能跨對話持續保存的領域知識
 
----
+**示範 6:Plugins——團隊標準化(8 分鐘)**
+- 展示 plugin 結構與 marketplace 概念
+- 說明企業使用情境(50 位開發者、一致的標準)
+- 示範打包好的能力組合(commands + skills + hooks)
+- **價值主張:** 全團隊的工作流程自動化
 
-## Target Audience
+**示範 7:Hooks——品質關卡(7 分鐘)**
+- 現場示範:安全性驗證 hook 攔截寫死的機密資訊
+- 展示自動格式化 hook 提升程式碼品質
+- 說明用於摘要總結的 SessionEnd hook
+- **價值主張:** 自動化驗證與工作流程安全性
 
-### Primary Audience
-- Software developers exploring AI coding tools
-- Tech leads evaluating AI for their teams
-- DevOps engineers interested in automation
-- Engineering managers assessing productivity tools
+**示範 8:Subagents 與 Plan Mode(5 分鐘)**
+- 啟用 Plan Mode(Shift+Tab+Tab)
+- 展示 Plan subagent 產生策略
+- 說明其他 subagent(Explore、Testing、Documentation)
+- **價值主張:** 智慧化的任務專門分工
 
-### Prerequisites
-- Basic programming knowledge (any language)
-- Familiarity with command-line interfaces helpful but not required
-- No prior AI coding experience needed
-
-### What Attendees Should Bring
-- Curiosity about AI-assisted development
-- Questions about their specific use cases
-- (Optional) Claude Code installed to follow along
+**重點回顧:** 這些功能讓企業級的 AI 輔助開發成為可能
 
 ---
 
-## Technical Requirements
+### 第三部分:進階功能總覽(10 分鐘)
+**目標:** 概略展示能力的廣度,不深入細節
 
-### For Presenter (Ken)
-- Claude Code installed and configured
-- Demo projects ready:
-  - Python: flask-api (legacy refactoring)
-  - JavaScript: lyrics-trainer (modern stack)
-  - Java: certificate-service (Spring Boot)
-- Skills and hooks pre-configured
-- Stable internet connection
-- Screen sharing with terminal visible
+**快速示範:**
+- **Output Styles:** 在解說模式與正式模式之間切換(3 分鐘)
+- **Extended Thinking:** 針對複雜架構決策的「深度思考」(3 分鐘)
+- **MCP 整合:** 連接外部工具/API(2 分鐘)
+- **VS Code 擴充套件:** IDE 整合選項(2 分鐘)
 
-### For Attendees
-- No special requirements to watch
-- (Optional) Claude Code installed to experiment after
-- Note-taking capability
+**重點回顧:** Claude Code 能適應多種工作流程與情境
 
 ---
 
-## Marketing Copy
+### 第四部分:真實世界的工作流程(10 分鐘)
+**目標:** 展示所有功能如何協同運作
 
-### One-Liner
-"See AI-powered development in action: 90 minutes of live Claude Code demonstrations with real projects."
+**完整功能開發示範:**
+- 從 Plan Mode 開始:「幫這個 API 加上 OAuth 認證」
+- 觀察 Skills 自動啟用(Spring Boot 標準)
+- 看 Hooks 進行驗證(安全性檢查)
+- 自動產生測試
+- 建立文件
+- 用有意義的訊息完成 commit
 
-### Social Media Blurb (280 characters)
+**講解重點:**
+- 多項功能無縫協同運作
+- 用自然語言進行協調編排
+- 專業的開發實踐
+- 團隊協作帶來的好處
+
+**重點回顧:** 這就是現代開發團隊與 AI 協作的方式
+
+---
+
+### 上手起步與資源(5 分鐘)
+**目標:** 給參加者清楚的下一步
+
+- 安裝與設定(快速總覽)
+- 訂閱方案(Pro 對比 Max)
+- 學習資源:
+  - 官方文件
+  - 附範例的 GitHub repo
+  - 5 小時深度課程(順帶推廣完整課程)
+- 社群與支援
+
+---
+
+### 問答時間(15 分鐘)
+**目標:** 回答聽眾的具體問題
+
+**預先準備的常見問題:**
+- 「這跟 GitHub Copilot 比起來怎麼樣?」
+- 「安全性與程式碼歸屬權呢?」
+- 「能用在我們自己的專屬程式碼庫上嗎?」
+- 「可以離線使用嗎?」
+- 「學習曲線陡不陡?」
+- 「實際上要花多少錢?」
+- 「產生出來的程式碼有錯怎麼辦?」
+
+---
+
+## 目標學員
+
+### 主要對象
+- 正在探索 AI 程式設計工具的軟體開發者
+- 正在為團隊評估 AI 的技術主管
+- 對自動化有興趣的 DevOps 工程師
+- 正在評估生產力工具的工程主管
+
+### 先備條件
+- 基本的程式設計知識(任何語言皆可)
+- 熟悉命令列介面會有幫助,但非必要
+- 不需要任何 AI 程式設計經驗
+
+### 參加者建議準備
+- 對 AI 輔助開發的好奇心
+- 針對自己使用情境的問題
+- (選用)先裝好 Claude Code,以便跟著操作
+
+---
+
+## 技術需求
+
+### 講者(Ken)需準備
+- 已安裝並設定好 Claude Code
+- 準備好的示範專案:
+  - Python:flask-api(舊版重構)
+  - JavaScript:lyrics-trainer(現代化技術堆疊)
+  - Java:certificate-service(Spring Boot)
+- 預先設定好 skills 與 hooks
+- 穩定的網路連線
+- 螢幕分享時能看到終端機畫面
+
+### 參加者需準備
+- 觀看不需要特別的設備
+- (選用)裝好 Claude Code,方便之後自行實驗
+- 可以做筆記的工具
+
+---
+
+## 行銷文案
+
+### 一句話介紹
+「親眼見證 AI 驅動的開發:90 分鐘的 Claude Code 現場示範,搭配真實專案。」
+
+### 社群媒體短文(280 字元)
 Join @kenkousen for a 90-min webinar on Claude Code! Watch AI generate tests, refactor legacy code, and automate workflows with natural language. Learn about Skills, Plugins, and Hooks for enterprise teams. No AI experience needed. [Link] #AI #DevTools #ClaudeCode
 
-### Email Subject Lines
-- "Webinar: Transform Your Development Workflow with AI (90 min)"
-- "Live Demo: Claude Code for AI-Assisted Development"
-- "Join Me: Claude Code in Action (Free 90-Minute Webinar)"
+### Email 主旨選項
+- 「研討會:用 AI 改造你的開發流程(90 分鐘)」
+- 「現場示範:Claude Code 打造 AI 輔助開發」
+- 「邀請你加入:Claude Code 實戰(免費 90 分鐘研討會)」
 
-### Key Selling Points for Promotion
-✨ **Live demonstrations** with real codebases (not slides)
-🚀 **Latest features** including Skills, Plugins, and Hooks
-💼 **Enterprise focus** on team collaboration and standards
-🎯 **Practical insights** from experienced instructor
-🆓 **Free to attend** with Q&A session
-📚 **Resources provided** for continued learning
-
----
-
-## Post-Webinar Follow-Up
-
-### Immediate (Within 24 hours)
-- Send recording link
-- Share demo repository: https://github.com/kousen/claude-code-training
-- Provide installation guide
-- Offer discount code for 5-hour course (if applicable)
-
-### Week After
-- Send curated resource list:
-  - Claude Code documentation
-  - Example skills and hooks from webinar
-  - Community forums and support channels
-- Survey: "What topics would you like to see covered more deeply?"
-
-### Path to Full Course
-- Highlight that webinar covers ~20% of full 5-hour course
-- Emphasize hands-on labs and exercises in full course
-- Mention certification or completion badge (if available)
+### 推廣用的關鍵賣點
+✨ **現場示範**,使用真實程式碼庫(不是空講投影片)
+🚀 **最新功能**,包括 Skills、Plugins、Hooks
+💼 **企業焦點**,聚焦團隊協作與標準
+🎯 **實務洞見**,來自經驗豐富的講師
+🆓 **免費參加**,附問答環節
+📚 **提供資源**,方便持續學習
 
 ---
 
-## Differentiation from 5-Hour Course
+## 研討會後續追蹤
 
-### 90-Minute Webinar (This)
-- **Focus:** Overview and demonstrations
-- **Format:** Watch and learn (mostly presenter-led)
-- **Depth:** Introduction to key features
-- **Outcome:** Understand capabilities, know if it's for you
-- **Hands-on:** Minimal (viewers watch)
-- **Price:** Free or low-cost
+### 立即進行(24 小時內)
+- 寄送錄影連結
+- 分享示範 repo:https://github.com/kousen/claude-code-training
+- 提供安裝指南
+- 提供 5 小時課程的折扣代碼(如適用)
 
-### 5-Hour Course
-- **Focus:** Mastery and hands-on practice
-- **Format:** Labs, exercises, guided practice
-- **Depth:** Comprehensive coverage with troubleshooting
-- **Outcome:** Competent Claude Code user, ready for production
-- **Hands-on:** Extensive (6 progressive labs)
-- **Price:** Premium training investment
+### 一週後
+- 寄送精選資源清單:
+  - Claude Code 文件
+  - 研討會中示範的 skill 與 hook 範例
+  - 社群論壇與支援管道
+- 問卷調查:「你希望哪些主題能講得更深入?」
 
-**Positioning:** Webinar is the "try before you buy" that leads to full course enrollment.
-
----
-
-## Presenter Notes
-
-### Energy & Pacing
-- Keep demos moving - 90 minutes goes fast
-- Have backup examples ready in case of technical issues
-- Build excitement through progressive reveals
-- "Wow moments" when showing advanced features
-
-### Engagement Strategies
-- Poll questions during transitions
-- "Raise hand if you've experienced [common pain point]"
-- Encourage questions in chat throughout
-- Share personal stories/experiences with the tool
-
-### Technical Contingencies
-- Pre-record critical demos as backup
-- Have screenshots ready if live demo fails
-- Test all demo projects 1 hour before webinar
-- Keep terminal history clean for easy re-running
-
-### Time Management
-- Set timer for each section
-- If running long, cut "Advanced Features Overview" first
-- Protect Q&A time - it's where real value often emerges
-- Have "bonus demos" ready if running short
+### 通往完整課程的路徑
+- 強調研討會只涵蓋完整 5 小時課程約 20% 的內容
+- 強調完整課程裡的實作 Lab 與練習
+- 提及結業證書或認證徽章(如有提供)
 
 ---
 
-## Success Metrics
+## 與 5 小時課程的差異
 
-### During Webinar
-- Attendance vs registration rate (target: >60%)
-- Chat engagement and questions
-- Poll participation
-- "Wow" reactions to key features
+### 90 分鐘研討會(本場)
+- **重點:** 總覽與示範
+- **形式:** 用看的、用聽的學習(大多由講師主導)
+- **深度:** 關鍵功能入門介紹
+- **成果:** 理解能力範圍,判斷這是否適合自己
+- **實作程度:** 極少(觀眾以觀看為主)
+- **價格:** 免費或低價
 
-### Post-Webinar
-- Recording views
-- Resource downloads
-- GitHub repository stars/forks
-- 5-hour course conversions (if selling)
-- Survey responses and satisfaction scores
+### 5 小時課程
+- **重點:** 精通與實作練習
+- **形式:** Lab、練習、有引導的實作
+- **深度:** 完整涵蓋,含疑難排解
+- **成果:** 成為熟練的 Claude Code 使用者,可直接用於正式環境
+- **實作程度:** 大量(6 個由淺入深的 Lab)
+- **價格:** 高階訓練投資
+
+**定位:** 研討會是「先試用再決定」的入口,引導學員報名完整課程。
 
 ---
 
-Would you like me to adjust the outline, create alternative versions for different audiences, or develop specific demo scripts for any section?
+## 講者筆記
+
+### 節奏與能量掌控
+- 保持示範的節奏——90 分鐘一下子就過去了
+- 準備好備用範例,以防技術問題
+- 透過漸進式揭露營造期待感
+- 展示進階功能時要有「哇」的驚喜時刻
+
+### 互動策略
+- 在段落轉換時做投票問題
+- 「有遇過 [常見痛點] 的請舉手」
+- 全程鼓勵大家在聊天室提問
+- 分享自己使用這個工具的親身經驗/故事
+
+### 技術應變方案
+- 預先錄好關鍵示範作為備案
+- 萬一現場示範失敗,準備好截圖
+- 研討會前 1 小時測試所有示範專案
+- 保持終端機歷史紀錄乾淨,方便重新執行
+
+### 時間管理
+- 每個段落都設定計時器
+- 如果時間超出,優先刪減「進階功能總覽」
+- 保護問答時間——真正的價值往往就在這裡浮現
+- 準備「加碼示範」,以防時間提前結束
+
+---
+
+## 成效指標
+
+### 研討會期間
+- 出席率對比報名率(目標:>60%)
+- 聊天室互動與提問數
+- 投票參與度
+- 對關鍵功能的「哇」反應
+
+### 研討會結束後
+- 錄影觀看次數
+- 資源下載數
+- GitHub repo 的星數/fork 數
+- 轉換成 5 小時課程報名的比例(如果有銷售)
+- 問卷回覆與滿意度分數
+
+---
+
+需要我調整這份大綱、為不同受眾製作替代版本,或針對特定段落擬定具體的示範腳本嗎?
